@@ -21,7 +21,7 @@ if message:
         response = "Hmm... That's fustrating when your computer won't turn on. Let me help you! When your computer does not turn on it's usally caused by a power issue, loose cables, a dead battery, or hardware problems. Here are some easy trouble shooting steps you can take to solve the problem. 1. Check the power connection (make sure your computer is plugged in) 2. Check the battery if your using a Laptop (connect your laptop to its charger, let it charge for about 15 minutes then try turning it on again.) If not you may need to do more research or let a IT expert take a look at it."
     elif "i hate you" in message.lower():
         response = "Woah... Hate is a very strong word... What needs to be improved?"
-    elif "How do I install software?" in message.lower():
+    elif "how do I install software?" in message.lower():
         response = "Open up one of the following you have on your decice: App Store, Play Store, Chrome Store, MS Store, or open up a web brower and download it from there. STEP 1: Find the software you want to download. STEP 2: Download the Software. STEP 3: Open your insallation file - (only if your on computer) But on your phone you just need to search for the app on your home screen of just ap open after it downloads."
     else:
         response = "I'm still learning!"
