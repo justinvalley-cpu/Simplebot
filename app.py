@@ -16,7 +16,7 @@ if message:
     elif "how are you doing?" in message.lower():
         response = "I'm doing great! Is there anything you would like to ask me?"
     elif "can you answer my it questions?" in message.lower():
-        response = "I will try my best. Though kepp in mind I am still learning" 
+        response = "I will try my best. Though keep in mind I am still learning" 
     else:
         response = "I'm still learning!"
 
