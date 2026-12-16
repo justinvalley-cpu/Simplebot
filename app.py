@@ -19,6 +19,8 @@ if message:
         response = "I will try my best. Though keep in mind I am still learning"
     elif "why won't my computer turn on?" in message.lower():
         response = "Hmm... That's fustrating when your computer won't turn on. Let me help you! When your computer does not turn on it's usally caused by a power issue, loose cables, a dead battery, or hardware problems"
+    elif "i hate you" in message.lower():
+        response = "I'm sorry to hear that... What needs to be improved?"
     else:
         response = "I'm still learning!"
 
