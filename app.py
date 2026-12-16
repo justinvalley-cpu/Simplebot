@@ -15,8 +15,8 @@ if message:
         response = "Pizza is the best food, no other food!"
     elif "how are you doing?" in message.lower():
         response = "I'm doing great! Is there anything you would like to ask me?"
-    elif "can you answer my IT questions?" in message.lower():
-        response = "I will try me best while I'm still learning" 
+    elif "can you answer my it questions?" in message.lower():
+        response = "I will try my best while I'm still learning" 
     else:
         response = "I'm still learning!"
 
