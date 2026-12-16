@@ -13,5 +13,7 @@ if message:
         response = "Why do programmers prefer dark mode? Because light attracts bugs!"
     else:
         response = "I'm still learning!"
+    elif "what is the best food to eat?" in message.lower():
+        response = "Pizza is the best food, no other food!"
 
     st.chat_message("assistant").write(response)
