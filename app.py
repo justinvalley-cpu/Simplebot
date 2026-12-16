@@ -16,9 +16,10 @@ if message:
     elif "how are you doing?" in message.lower():
         response = "I'm doing great! Is there anything you would like to ask me?"
     elif "can you answer my it questions?" in message.lower():
-        response = "I will try my best. Though keep in mind I am still learning" 
+        response = "I will try my best. Though keep in mind I am still learning"
+    elif "Why won't my computer turn on?"
+        response = "Hmm... That's fustrating when your computer won't turn on" "Let me help you!" 
     else:
         response = "I'm still learning!"
-
 
     st.chat_message("assistant").write(response)
