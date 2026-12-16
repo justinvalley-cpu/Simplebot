@@ -21,7 +21,6 @@ if message:
         response = "Hmm... That's fustrating when your computer won't turn on. Let me help you! When your computer does not turn on it's usally caused by a power issue, loose cables, a dead battery, or hardware problems. Here are some easy trouble shooting steps you can take to solve the problem. 1. Check the power connection (make sure your computer is plugged in) 2. Check the battery if your using a Laptop (connect your laptop to its charger, let it charge for about 15 minutes then try turning it on again."
     elif "i hate you" in message.lower():
         response = "Woah... Hate is a very strong word... What needs to be improved?"
-    elif "
     else:
         response = "I'm still learning!"
 
