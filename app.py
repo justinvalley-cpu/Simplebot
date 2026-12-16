@@ -24,7 +24,7 @@ if message:
     elif "how do i install software?" in message.lower():
         response = "Open up one of the following you have on your decice: App Store, Play Store, Chrome Store, MS Store, or open up a web brower and download it from there. STEP 1: Find the software you want to download. STEP 2: Download the Software. STEP 3: Open your insallation file (only if your on computer) But on your phone you just need to search for the app on your home screen of just ap open after it downloads."
     elif "what Laptop do you recommend?" in messsage.lower():
-        response = "I personally recommend my personal LapTop the Dell Insprion 14 2-in-1 2024 witn Intel Core 5. It's a good everyday workinng Laptop with 8gigs of ram which is good for a little more tasks then just basic webrowsing and email. I think it's a great LapTop for the vaule. If you were getting one today or would recommend getting the last verison of that LapTop for the current year you researching this question."
+        response = "I personally recommend my personal LapTop the Dell Insprion 14 2-in-1 2024 witn Intel Core 5. It's a good everyday workinng Laptop with 8gigs of ram which is good for a little more tasks then just basic webrowsing and email. I think it's a great Laptop for the vaule. If you were getting one today or would recommend getting the last verison of that LapTop for the current year you researching this question."
     else:
         response = "I'm still learning!"
 
