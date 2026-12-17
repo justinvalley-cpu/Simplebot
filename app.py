@@ -77,7 +77,7 @@ export default function(component) {
         if (!text) return;
 
         input.value = "";
-        input.focus();
+        input.blur(); // <-- Put this here instead of input.focus();
 
         setTriggerValue("submission", {
             text: text,
