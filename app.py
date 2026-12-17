@@ -16,13 +16,27 @@ h1 {
     text-align: center;
     width: 100%;
     margin: 0;
-    z-index: 10;
+    z-index: 20;
+}
+
+/* Covers scrolling messages before they reach SimpleBot (72%) and the input box (85%) */
+.bottom-mask {
+    position: fixed;
+    top: 66%;
+    left: 0;
+    width: 100%;
+    height: 34%;
+    background: var(--background-color, #ffffff);
+    z-index: 15;
+    pointer-events: none;
 }
 
 .stMainBlockContainer {
     padding-bottom: 42vh;
 }
 </style>
+
+<div class="bottom-mask"></div>
 
 <script>
 (function() {
