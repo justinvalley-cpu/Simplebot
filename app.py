@@ -6,7 +6,6 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
-# 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
 st.html("""
 <style>
 h1 {
@@ -80,6 +79,7 @@ CHAT_HTML = """
     display: flex;
     gap: 6px;
     align-items: center;
+    z-index: 25;
 ">
     <input
         id="chatbox"
