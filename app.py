@@ -16,7 +16,6 @@ h1 {
     text-align: center;
     width: 100%;
     margin: 0;
-    padding: 8px 0;
     z-index: 10;
 }
 
@@ -24,6 +23,24 @@ h1 {
     padding-bottom: 45vh;
 }
 </style>
+
+<script>
+(function() {
+    const main = document.querySelector(".stMain") || document.documentElement;
+    const container = document.querySelector(".stMainBlockContainer");
+    if (!main || !container) return;
+
+    const scrollToBottom = () => {
+        main.scrollTop = main.scrollHeight;
+    };
+
+    const observer = new MutationObserver(() => {
+        requestAnimationFrame(scrollToBottom);
+    });
+
+    observer.observe(container, { childList: true, subtree: true });
+})();
+</script>
 """)
 
 # 2. MIDDLE SECTION: Input box + right-side send button HTML & JS
