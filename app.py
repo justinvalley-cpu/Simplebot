@@ -7,7 +7,7 @@ st.title("🤖 SimpleBot")
 CHAT_HTML = """
 <div style="display:flex; gap:8px; width:100%;">
     <input id="chatbox" type="text"
-        placeholder="Type a message"
+        placeholder="Message SimpleBot"
         style="flex:1; min-width:0; padding:12px;
         border-radius:10px; border:1px solid #888;
         font-size:16px;">
