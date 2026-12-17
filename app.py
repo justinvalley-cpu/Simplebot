@@ -35,6 +35,9 @@ CHAT_HTML = """
     transform: translate(-50%, -50%);
     text-align: center;
     width: 100%;
+    padding: 14px 18px;
+
+    ">
 
     <button id="send"
         style="
