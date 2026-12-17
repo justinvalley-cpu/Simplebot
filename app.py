@@ -170,8 +170,5 @@ if submission and submission.get("text"):
 for item in st.session_state.messages:
     st.chat_message(item["role"]).write(item["content"])
 
-for item in st.session_state.messages:
-    st.chat_message(item["role"]).write(item["content"])
-
 # Gap between the last message and the "SimpleBot" title
 st.html('<div style="height: 60px;"></div>')
