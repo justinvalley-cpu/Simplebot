@@ -40,7 +40,7 @@ CHAT_HTML = """
 
     <button id="send"
         style="
-        padding: 14px 18px;
+        padding: 14px 50px;
         border-radius: 10px;
         cursor: pointer;
     ">
