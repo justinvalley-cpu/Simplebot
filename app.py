@@ -6,13 +6,18 @@ st.title("🤖 SimpleBot")
 message = st.chat_input("Type a message")
 
 if message:
-    st.chat_message("user").write(message)
+    st.session_state.blur_toggle = (
+        st.session_state.get("blur_toggle", 0) + 1
+    )
 
     components.html("""
     <script>
     window.parent.document.activeElement.blur();
     </script>
-    """, height=0)
+    """,
+    height=0,
+    width=st.session_state.blur_toggle % 2 + 1
+    )
 
     if "hello" in message.lower():
         response = "Hey there! Ready to write some Python?"
