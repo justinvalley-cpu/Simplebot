@@ -6,11 +6,16 @@ st.html("""
 <style>
 h1 {
     position: fixed;
-    top: 40%;
+    top: 72%;
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
     width: 100%;
+    margin: 0;
+}
+
+.stMainBlockContainer {
+    padding-bottom: 140px;
 }
 </style>
 """)
