@@ -17,7 +17,6 @@ h1 {
     width: 100%;
     margin: 0;
     padding: 8px 0;
-    background: var(--background-color, #ffffff);
     z-index: 10;
 }
 
