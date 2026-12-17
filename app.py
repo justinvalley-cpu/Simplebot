@@ -2,6 +2,19 @@ import streamlit as st
 
 st.title("🤖 SimpleBot")
 
+st.html("""
+<style>
+h1 {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+</style>
+""")
+
 CHAT_HTML = """
 <div style="
     position: fixed;
