@@ -35,7 +35,7 @@ CHAT_HTML = """
     left: 100%;
     transform: translate(-50%, -50%);
     text-align: center;
-    width: 100%;
+    width: 50%;
     padding: 14px 18px;
 
     ">
