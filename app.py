@@ -29,6 +29,7 @@ CHAT_HTML = """
 ">
     <input id="chatbox" type="text"
     placeholder="Message SimpleBot"
+    style="
     position: fixed;
     top: 50%;
     left: 100%;
