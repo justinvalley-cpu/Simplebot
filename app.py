@@ -32,7 +32,7 @@ CHAT_HTML = """
     style="
     position: fixed;
     top: 50%;
-    left: 50%;
+    right: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
     width: 50%;
@@ -46,8 +46,7 @@ CHAT_HTML = """
         padding: 14px 18px;
         border-radius: 10px;
         cursor: pointer;
-        top: 50%;
-        left: 50%;
+
     ">
         ↑
     </button>
