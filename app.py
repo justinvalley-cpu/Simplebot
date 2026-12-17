@@ -24,7 +24,7 @@ CHAT_HTML = """
     width: 90%;
     max-width: 500px;
     display: flex;
-    gap: 8px;
+    gap: 16px;
     align-items: center;
 ">
     <input id="chatbox" type="text"
