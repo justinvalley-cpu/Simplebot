@@ -26,9 +26,9 @@ if message:
     elif "what laptop do you recommend?" in message.lower():
         response = "I personally recommend my personal lapTop the Dell Insprion 14 2-in-1 2024 witn Intel Core 5. It's a good everyday workinng Laptop with 8gigs of ram which is good for a little more tasks then just basic webrowsing and email. I think it's a great Laptop for the vaule. If you were getting one today or would recommend getting the last verison of that LapTop for the current year you researching this question."
     elif "what's the weather like?"
-        response = "Look outside!
+        response = "Look outside!"
     elif "what's the the weather?"
-        response = "GET UP AND LOOK OUTSIDE"
+        response = "GET UP AND LOOK OUTSIDE!"
     else:
         response = "I'm still learning!"
 
