@@ -28,7 +28,7 @@ CHAT_HTML = """
     align-items: center;
 ">
     <input id="chatbox" type="text"
-        placeholder="Type a message"
+        placeholder="Message SimpleBot"
         style="
         flex: 1;
         min-width: 0;
