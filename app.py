@@ -31,7 +31,7 @@ CHAT_HTML = """
     placeholder="Message SimpleBot"
     position: fixed;
     top: 50%;
-    left: 50%;
+    left: 100%;
     transform: translate(-50%, -50%);
     text-align: center;
     width: 100%;
