@@ -27,27 +27,28 @@ CHAT_HTML = """
     gap: 6px;
     align-items: center;
 ">
-    <input id="chatbox" type="text"
-    placeholder="Message SimpleBot"
-    style="
-    position: fixed;
-    top: 50%;
-    right: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    width: 50%;
-    padding: 14px 18px;
-
-    ">
-
-    <button id="send"
+    <input
+        id="chatbox"
+        type="text"
+        placeholder="Message SimpleBot"
         style="
-        position: fixed;
-        padding: 14px 18px;
-        border-radius: 10px;
-        cursor: pointer;
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            padding: 14px 18px;
+            border-radius: 10px;
+        "
+    >
 
-    ">
+    <button
+        id="send"
+        style="
+            padding: 14px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+        "
+    >
         ↑
     </button>
 </div>
