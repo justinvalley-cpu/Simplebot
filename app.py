@@ -164,6 +164,8 @@ def get_bot_reply(user_text: str) -> str:
         return "Look outside!"
     elif "how's the weather?" in msg:
         return "GET UP AND LOOK OUTSIDE!"
+    elif "tell me a joke" in msg:
+        return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
     else:
         return "I'm still learning!"
 
