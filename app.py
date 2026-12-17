@@ -18,7 +18,7 @@ h1 {
 CHAT_HTML = """
 <div style="
     position: fixed;
-    top: 80%;
+    top: 85%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 90%;
