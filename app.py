@@ -5,28 +5,18 @@ st.title("🤖 SimpleBot")
 
 message = st.chat_input("Type a message")
 
+st.html("""
+<script>
+document.addEventListener("submit", function(event) {
+    setTimeout(function() {
+        document.activeElement.blur();
+    }, 150);
+}, true);
+</script>
+""", unsafe_allow_javascript=True)
+
 if message:
     st.chat_message("user").write(message)
-
-    components.html("""
-    <script>
-    setTimeout(() => {
-        const doc = window.parent.document;
-
-        const chatInput = doc.querySelector(
-            '[data-testid="stChatInput"] textarea'
-        );
-
-        if (chatInput) {
-            chatInput.blur();
-        }
-
-        if (doc.activeElement) {
-            doc.activeElement.blur();
-        }
-    }, 300);
-    </script>
-    """, height=0)
 
     if "hello" in message.lower():
         response = "Hey there! Ready to write some Python?"
