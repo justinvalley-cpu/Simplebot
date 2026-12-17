@@ -2,43 +2,6 @@ import streamlit as st
 
 st.title("🤖 SimpleBot")
 
-st.markdown("""
-<style>
-
-/* SimpleBot title */
-.simplebot-title {
-    position: fixed;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    width: 100%;
-    z-index: 10;
-}
-
-/* Chat messages */
-.chat-container {
-    position: fixed;
-    top: 30%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 700px;
-    height: 45%;
-    overflow-y: auto;
-}
-
-/* Message input */
-.stChatInput {
-    position: fixed;
-    bottom: 10%;
-    left: 50%;
-    width: 90%;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
 st.html("""
 <style>
 h1 {
