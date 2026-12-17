@@ -16,10 +16,13 @@ h1 {
     text-align: center;
     width: 100%;
     margin: 0;
+    padding: 8px 0;
+    background: var(--background-color, #ffffff);
+    z-index: 10;
 }
 
 .stMainBlockContainer {
-    padding-bottom: 160px;
+    padding-bottom: 45vh;
 }
 </style>
 """)
