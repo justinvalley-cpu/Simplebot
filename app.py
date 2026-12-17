@@ -20,7 +20,7 @@ h1 {
 }
 
 .stMainBlockContainer {
-    padding-bottom: 45vh;
+    padding-bottom: 42vh;
 }
 </style>
 
@@ -30,14 +30,19 @@ h1 {
     const container = document.querySelector(".stMainBlockContainer");
     if (!main || !container) return;
 
-    const scrollToBottom = () => {
-        main.scrollTop = main.scrollHeight;
+    let lastCount = 0;
+
+    const checkAndScroll = () => {
+        const msgs = container.querySelectorAll('[data-testid="stChatMessage"]').length;
+        if (msgs > lastCount) {
+            lastCount = msgs;
+            requestAnimationFrame(() => {
+                main.scrollTop = main.scrollHeight;
+            });
+        }
     };
 
-    const observer = new MutationObserver(() => {
-        requestAnimationFrame(scrollToBottom);
-    });
-
+    const observer = new MutationObserver(checkAndScroll);
     observer.observe(container, { childList: true, subtree: true });
 })();
 </script>
