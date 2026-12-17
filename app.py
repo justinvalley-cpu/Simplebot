@@ -6,10 +6,6 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
-pdate Your st.html(...) Block in Section 1
-Python
-st.html("""
-# 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
 st.html("""
 <style>
 h1 {
@@ -28,7 +24,6 @@ h1 {
     padding-bottom: 48vh; /* Keeps room above SimpleBot (72%) and the input box (85%) */
 }
 </style>
-...
 
 <script>
 (function() {
@@ -102,7 +97,7 @@ export default function(component) {
         if (!text) return;
 
         input.value = "";
-        input.blur(); // <-- Put this here instead of input.focus();
+        input.blur();
 
         setTriggerValue("submission", {
             text: text,
