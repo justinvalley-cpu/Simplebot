@@ -36,6 +36,7 @@ CHAT_HTML = """
         border-radius: 10px;
         border: 1px solid #888;
         font-size: 16px;
+        top: 60%;
     ">
 
     <button id="send"
