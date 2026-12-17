@@ -1,19 +1,77 @@
 import streamlit as st
 
+import streamlit as st
+
 st.title("🤖 SimpleBot")
 
-message = st.chat_input("Type a message")
+CHAT_HTML = """
+<div style="display:flex; gap:8px; width:100%;">
+    <input id="chatbox" type="text"
+        placeholder="Type a message"
+        style="flex:1; min-width:0; padding:12px;
+        border-radius:10px; border:1px solid #888;
+        font-size:16px;">
+    <button id="send"
+        style="padding:10px 16px; border-radius:10px;">
+        Send
+    </button>
+</div>
+"""
 
-st.html("""
-<script>
-document.addEventListener("submit", function(event) {
-    setTimeout(function() {
-        document.activeElement.blur();
-    }, 150);
-}, true);
-</script>
-""", unsafe_allow_javascript=True)
+CHAT_JS = """
+export default function(component) {
+    const { parentElement, setStateValue } = component;
 
+    const input = parentElement.querySelector("#chatbox");
+    const button = parentElement.querySelector("#send");
+
+    function sendMessage() {
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        input.blur();
+        input.value = "";
+
+        setStateValue("submission", {
+            text: text,
+            id: Date.now()
+        });
+    }
+
+    button.onclick = sendMessage;
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            sendMessage();
+        }
+    });
+}
+"""
+
+chatbox = st.components.v2.component(
+    "simplebot_input",
+    html=CHAT_HTML,
+    js=CHAT_JS,
+)
+
+chatbox(
+    key="simplebot_input",
+    default={"submission": None}
+)
+
+submission = st.session_state.get(
+    "simplebot_input", {}
+).get("submission")
+
+if submission and submission["id"] != st.session_state.get("last_id"):
+
+    st.session_state.last_id = submission["id"]
+    message = submission["text"]
+
+else:
+    message = None
 if message:
     st.chat_message("user").write(message)
 
