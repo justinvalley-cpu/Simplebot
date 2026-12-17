@@ -44,7 +44,7 @@ CHAT_HTML = """
         border-radius: 10px;
         cursor: pointer;
     ">
-        S&uarr;
+        &uarr;
     </button>
 </div>
 """
