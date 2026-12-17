@@ -30,7 +30,7 @@ CHAT_HTML = """
     <input id="chatbox" type="text"
         placeholder="Message SimpleBot"
     position: fixed;
-    top: 56%;
+    top: 100%;
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
