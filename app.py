@@ -5,14 +5,34 @@ import streamlit as st
 st.title("🤖 SimpleBot")
 
 CHAT_HTML = """
-<div style="display:flex; gap:8px; width:100%;">
+<div style="
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+">
     <input id="chatbox" type="text"
-        placeholder="Message SimpleBot"
-        style="flex:1; min-width:0; padding:12px;
-        border-radius:10px; border:1px solid #888;
-        font-size:16px;">
+        placeholder="Type a message"
+        style="
+        flex: 1;
+        min-width: 0;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #888;
+        font-size: 16px;
+    ">
+
     <button id="send"
-        style="padding:10px 16px; border-radius:10px;">
+        style="
+        padding: 14px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+    ">
         Send
     </button>
 </div>
