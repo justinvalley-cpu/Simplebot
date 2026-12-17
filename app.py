@@ -28,14 +28,13 @@ CHAT_HTML = """
     align-items: center;
 ">
     <input id="chatbox" type="text"
-        placeholder="Message SimpleBot"
+    placeholder="Message SimpleBot"
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
     width: 100%;
-    padding: 16px;
     ">
 
     <button id="send"
