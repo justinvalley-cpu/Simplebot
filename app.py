@@ -6,6 +6,7 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
+# 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
 st.html("""
 <style>
 h1 {
@@ -16,14 +17,27 @@ h1 {
     text-align: center;
     width: 100%;
     margin: 0;
-    padding-top: 36px; /* Space right above the SimpleBot title */
-    z-index: 10;
+    z-index: 20;
+}
+
+/* Solid dark cover so scrolling messages never show behind SimpleBot or the text box */
+.bottom-cover {
+    position: fixed;
+    top: 66%;
+    left: 0;
+    width: 100%;
+    height: 34%;
+    background: var(--background-color, #0e1117);
+    z-index: 15;
+    pointer-events: none;
 }
 
 .stMainBlockContainer {
-    padding-bottom: 48vh; /* Keeps room above SimpleBot (72%) and the input box (85%) */
+    padding-bottom: 42vh;
 }
 </style>
+
+<div class="bottom-cover"></div>
 
 <script>
 (function() {
@@ -31,14 +45,24 @@ h1 {
     const container = document.querySelector(".stMainBlockContainer");
     if (!main || !container) return;
 
+    let lastMsgCount = 0;
+
     const scrollToBottom = () => {
         main.scrollTop = main.scrollHeight;
     };
 
-    const observer = new MutationObserver(() => {
-        requestAnimationFrame(scrollToBottom);
-    });
+    const checkNewMessages = () => {
+        const currentCount = container.querySelectorAll('[data-testid="stChatMessage"]').length;
+        if (currentCount > lastMsgCount) {
+            lastMsgCount = currentCount;
+            requestAnimationFrame(() => {
+                scrollToBottom();
+                setTimeout(scrollToBottom, 120);
+            });
+        }
+    };
 
+    const observer = new MutationObserver(checkNewMessages);
     observer.observe(container, { childList: true, subtree: true });
 })();
 </script>
