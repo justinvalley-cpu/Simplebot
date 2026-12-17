@@ -29,13 +29,12 @@ CHAT_HTML = """
 ">
     <input id="chatbox" type="text"
         placeholder="Message SimpleBot"
-        style="
-        flex: 1;
-        min-width: 0;
-        padding: 14px;
-        border-radius: 10px;
-        border: 1px solid #888;
-        font-size: 16px;
+    position: fixed;
+    top: 56%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
     ">
 
     <button id="send"
