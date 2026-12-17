@@ -25,7 +25,7 @@ if message:
             doc.activeElement.blur();
         }
     }, 300);
-    </script>
+    <script>
 
     if "hello" in message.lower():
         response = "Hey there! Ready to write some Python?"
