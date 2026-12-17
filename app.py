@@ -19,7 +19,7 @@ CHAT_HTML = """
 <div style="
     position: fixed;
     top: 85%;
-    left: 100%;
+    left: 50%;
     transform: translate(-50%, -50%);
     width: 90%;
     max-width: 500px;
