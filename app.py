@@ -43,9 +43,8 @@ CHAT_HTML = """
         padding: 14px 18px;
         border-radius: 10px;
         cursor: pointer;
-        font-weight: 900;
     ">
-        &uarr;
+        ↑
     </button>
 </div>
 """
