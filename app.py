@@ -58,7 +58,8 @@ chatbox = st.components.v2.component(
 
 chatbox(
     key="simplebot_input",
-    default={"submission": None}
+    default={"submission": None},
+    on_submission_change=lambda: None
 )
 
 submission = st.session_state.get(
