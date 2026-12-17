@@ -7,6 +7,12 @@ message = st.chat_input("Type a message")
 if message:
     st.chat_message("user").write(message)
 
+    components.html("""
+    <script>
+    window.parent.document.activeElement.blur();
+    </script>
+    """, height=0)
+
     if "hello" in message.lower():
         response = "Hey there! Ready to write some Python?"
     elif "joke" in message.lower():
