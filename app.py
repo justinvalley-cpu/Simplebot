@@ -26,7 +26,7 @@ h1 {
     left: 0;
     width: 100%;
     height: 34%;
-    background: var(--background-color, #ffffff);
+    background: var(--background-color, #040F23);
     z-index: 15;
     pointer-events: none;
 }
