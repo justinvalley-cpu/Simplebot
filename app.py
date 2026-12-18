@@ -155,13 +155,32 @@ def normalize_msg(user_text: str) -> str:
     cleaned = re.sub(r"[^a-z0-9\s]", " ", user_text.lower())
     return " ".join(cleaned.split())
 
-def get_bot_reply(user_text: str) -> str:
+def get_joke_reply(msg: str) -> str | None:
+    if "funny activities" in msg or ("network" in msg and "bar" in msg):
+        return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
+    elif "programmers" in msg and "light bulb" in msg:
+        return "None. That’s a hardware issue"
+    elif "biggest lie" in msg or ("terms" in msg and "conditions" in msg):
+        return 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'
+    elif "frozen" in msg or ("let it go" in msg and ("computer" in msg or "company" in msg)):
+        return "Why were all the computers in the company frozen? Because they let IT go"
+    elif "base 8" in msg or "octal" in msg or ("7 10 11" in msg):
+        return "Why don’t jokes work in base 8? Because 7 10 11"
+    elif "seal" in msg or "arp" in msg:
+        return 'What does a networking seal say? “Arp! Arp! Arp!”'
+    elif "joke" in msg:
+        return "Why do programmers prefer dark mode? Because light attracts bugs!"
+    return None
+
+def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
     msg = normalize_msg(user_text)
+
+    if mode == "Jokes Only":
+        joke = get_joke_reply(msg)
+        return joke or "Why do programmers prefer dark mode? Because light attracts bugs!"
 
     if "hello" in msg:
         return "Hey there! Ready to write some Python?"
-    elif "joke" in msg:
-        return "Why do programmers prefer dark mode? Because light attracts bugs!"
     elif "best food to eat" in msg:
         return "Pizza is the best food, no other food!"
     elif "how are you doing" in msg:
@@ -231,18 +250,6 @@ def get_bot_reply(user_text: str) -> str:
         )
     elif "weather" in msg:
         return "Look outside!"
-    elif "funny activities" in msg:
-        return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
-    elif "programmers" in msg and "light bulb" in msg:
-        return "None. That’s a hardware issue"
-    elif "biggest lie" in msg or ("terms" in msg and "conditions" in msg):
-        return 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'
-    elif "frozen" in msg or ("let it go" in msg and ("computer" in msg or "company" in msg)):
-        return "Why were all the computers in the company frozen? Because they let IT go"
-    elif "base 8" in msg or "octal" in msg or ("7 10 11" in msg):
-        return "Why don’t jokes work in base 8? Because 7 10 11"
-    elif "seal" in msg or "arp" in msg:
-        return 'What does a networking seal say? “Arp! Arp! Arp!”'
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         return "11 Students"
     elif "password" in msg and ("strong" in msg or "good" in msg or "safe" in msg or "make" in msg or "create" in msg):
@@ -252,13 +259,73 @@ def get_bot_reply(user_text: str) -> str:
             "A password manager can help you create and remember strong passwords."
         )
     else:
+        joke = get_joke_reply(msg)
+        if joke:
+            return joke
         return "I'm still learning!"
 
 with st.sidebar:
-    if st.button("Clear Chat", key="clear_chat"):
+    st.subheader("Controls")
+    if st.button("Clear Chat", key="clear_chat", width="stretch"):
         st.session_state.messages = []
         st.session_state.last_msg_id = None
         st.rerun()
+
+    bot_mode = st.radio(
+        "Bot Mode",
+        options=["IT Help", "Jokes Only"],
+        key="bot_mode",
+    )
+    show_debug = st.toggle("Show normalized text", value=False, key="show_debug")
+
+    turns = len(st.session_state.messages) // 2
+    st.metric("Conversation Turns", turns)
+
+    if st.session_state.messages:
+        txt_transcript = "\n".join(
+            f"{m['role'].upper()}: {m['content']}" for m in st.session_state.messages
+        )
+        md_transcript = "\n\n".join(
+            f"**{m['role'].title()}:** {m['content']}" for m in st.session_state.messages
+        )
+        st.download_button(
+            "Download Chat (.txt)",
+            data=txt_transcript,
+            file_name="simplebot_chat.txt",
+            mime="text/plain",
+            width="stretch",
+        )
+        st.download_button(
+            "Download Chat (.md)",
+            data=md_transcript,
+            file_name="simplebot_chat.md",
+            mime="text/markdown",
+            width="stretch",
+        )
+
+    st.divider()
+    st.subheader("Try asking")
+    for sample in [
+        "Why is my internet so slow?",
+        "What makes a strong password?",
+        "How many IT JR students?",
+        "Tell me a joke",
+    ]:
+        if st.button(sample, key=f"sample_{sample}", width="stretch"):
+            st.session_state.messages.append({"role": "user", "content": sample})
+            st.session_state.messages.append(
+                {"role": "assistant", "content": get_bot_reply(sample, mode=bot_mode)}
+            )
+            st.rerun()
+
+    with st.expander("Topics I know"):
+        st.markdown(
+            "- Computer won't turn on / slow PC\n"
+            "- Connect to Wi-Fi / dropping / slow / down\n"
+            "- Install software & laptop pick\n"
+            "- 16-char password rules\n"
+            "- IT JR student count & IT jokes"
+        )
 
 # 3. BOTTOM SECTION: Register & mount component, then handle submissions
 simplebot_input = st.components.v2.component(
@@ -278,12 +345,15 @@ sub_text = (submission.get("text") or "").strip() if isinstance(submission, dict
 
 if sub_text and sub_id and sub_id != st.session_state.last_msg_id:
     st.session_state.last_msg_id = sub_id
-    bot_reply = get_bot_reply(sub_text)
+    bot_reply = get_bot_reply(sub_text, mode=st.session_state.get("bot_mode", "IT Help"))
     st.session_state.messages.append({"role": "user", "content": sub_text})
     st.session_state.messages.append({"role": "assistant", "content": bot_reply})
 
 for item in st.session_state.messages:
-    st.chat_message(item["role"]).write(item["content"])
+    with st.chat_message(item["role"]):
+        st.write(item["content"])
+        if item["role"] == "user" and st.session_state.get("show_debug"):
+            st.caption(f"Normalized: `{normalize_msg(item['content'])}`")
 
 # Gap between the last message and the "SimpleBot" title
 st.html('<div style="height: 60px;"></div>')
