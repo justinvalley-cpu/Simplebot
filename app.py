@@ -165,16 +165,6 @@ def get_bot_reply(user_text: str) -> str:
         return "I will try my best. Though keep in mind I am still learning"
     elif "why won t my computer turn on" in msg or ("computer" in msg and "turn on" in msg):
         return (
-            "Hmm... That's fustrating when your computer won't turn on. Let me help you! "
-            "When your computer does not turn on it's usally caused by a power issue, loose cables, "
-            "a dead battery, or hardware problems. Here are some easy trouble shooting steps you can take "
-            "to solve the problem. 1. Check the power connection (make sure your computer is plugged in) "
-            "2. Check the battery if your using a Laptop (connect your laptop to its charger, let it charge "
-            "for about 15 minutes then try turning it on again.) If not you may need to do more research "
-            "or let a IT expert take a look at it."
-        )
-   elif "why won t my computer turn on" in msg or ("computer" in msg and "turn on" in msg):
-        return (
             "First, make sure your computer is plugged in and getting power. "
             "If you're using a laptop, plug in the charger and let it charge for a little while. "
             "If you're using a desktop, check that all the cables are connected properly. "
@@ -188,6 +178,12 @@ def get_bot_reply(user_text: str) -> str:
             "4. Check if any program is using too much CPU or memory. "
             "5. Make sure you have enough free storage. "
             "6. Check for Windows updates. "
+            "7. Run a security scan using Windows Security."
+        )
+    elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
+        return (
+            "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. "
+            "Try disconnecting and reconnecting to your network. If necessary, restart your router."
         )
     elif "i hate you" in msg:
         return "Woah... Hate is a very strong word... What needs to be improved?"
