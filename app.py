@@ -203,6 +203,8 @@ def get_bot_reply(user_text: str) -> str:
         return "Because they let IT go"
     elif "base 8" in msg or "octal" in msg or ("7 10 11" in msg):
         return "Why don’t jokes work in base 8? Because 7 10 11"
+    elif "seal" in msg or "arp" in msg:
+        return 'What does a networking seal say? “Arp! Arp! Arp!”'
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         return "11 Students"
     else:
