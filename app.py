@@ -169,6 +169,10 @@ def get_bot_reply(user_text: str) -> str:
         return "GET UP AND LOOK OUTSIDE!"
     elif "can you tell me any funny activities?" in msg:
         return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
+    elif "Why do programmers always mix up Christmas and Halloween?" in msg:
+        return "Because Oct 31 equals Dec 25"
+    elif "How many programmers does it take to change a light bulb?" in msg:
+        return "None. That’s a hardware issue"
     else:
         return "I'm still learning!"
 
