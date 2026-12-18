@@ -297,14 +297,40 @@ def append_turn(chat: dict, user_text: str, mode: str) -> None:
 
 with st.sidebar:
     st.subheader("Chats")
-    if st.button("+ New Chat", key="new_chat", width="stretch"):
+    if "pending_delete_id" not in st.session_state:
+        st.session_state.pending_delete_id = None
+    if "last_deleted_chat" not in st.session_state:
+        st.session_state.last_deleted_chat = None
+
+    top_cols = st.columns([0.65, 0.35])
+    if top_cols[0].button("+ New Chat", key="new_chat", width="stretch"):
         new_chat = make_chat()
         st.session_state.chats[new_chat["id"]] = new_chat
         st.session_state.chat_order.insert(0, new_chat["id"])
         st.session_state.active_chat_id = new_chat["id"]
+        st.session_state.pending_delete_id = None
         st.rerun()
 
-    for chat_id in st.session_state.chat_order:
+    if top_cols[1].button("Delete All", key="delete_all_chats", width="stretch"):
+        fresh = make_chat()
+        st.session_state.chats = {fresh["id"]: fresh}
+        st.session_state.chat_order = [fresh["id"]]
+        st.session_state.active_chat_id = fresh["id"]
+        st.session_state.pending_delete_id = None
+        st.session_state.last_deleted_chat = None
+        st.rerun()
+
+    if st.session_state.last_deleted_chat:
+        deleted_chat, deleted_pos = st.session_state.last_deleted_chat
+        if st.button(f"Undo delete: {deleted_chat['title']}", key="undo_delete", width="stretch"):
+            st.session_state.chats[deleted_chat["id"]] = deleted_chat
+            insert_at = min(deleted_pos, len(st.session_state.chat_order))
+            st.session_state.chat_order.insert(insert_at, deleted_chat["id"])
+            st.session_state.active_chat_id = deleted_chat["id"]
+            st.session_state.last_deleted_chat = None
+            st.rerun()
+
+    for chat_id in list(st.session_state.chat_order):
         chat = st.session_state.chats.get(chat_id)
         if not chat:
             continue
@@ -313,15 +339,29 @@ with st.sidebar:
         cols = st.columns([0.82, 0.18])
         if cols[0].button(label, key=f"open_{chat_id}", width="stretch"):
             st.session_state.active_chat_id = chat_id
+            st.session_state.pending_delete_id = None
             st.rerun()
-        if len(st.session_state.chat_order) > 1 and cols[1].button(
-            "✕", key=f"del_{chat_id}", help="Delete chat"
-        ):
-            st.session_state.chat_order.remove(chat_id)
-            del st.session_state.chats[chat_id]
-            if st.session_state.active_chat_id == chat_id:
-                st.session_state.active_chat_id = st.session_state.chat_order[0]
-            st.rerun()
+
+        if len(st.session_state.chat_order) > 1:
+            if cols[1].button("✕", key=f"del_{chat_id}", help="Delete chat"):
+                st.session_state.pending_delete_id = (
+                    None if st.session_state.pending_delete_id == chat_id else chat_id
+                )
+                st.rerun()
+
+        if st.session_state.pending_delete_id == chat_id:
+            confirm_cols = st.columns([0.5, 0.5])
+            if confirm_cols[0].button("Confirm", key=f"confirm_del_{chat_id}", width="stretch"):
+                idx = st.session_state.chat_order.index(chat_id)
+                st.session_state.last_deleted_chat = (st.session_state.chats.pop(chat_id), idx)
+                st.session_state.chat_order.remove(chat_id)
+                if st.session_state.active_chat_id == chat_id:
+                    st.session_state.active_chat_id = st.session_state.chat_order[0]
+                st.session_state.pending_delete_id = None
+                st.rerun()
+            if confirm_cols[1].button("Cancel", key=f"cancel_del_{chat_id}", width="stretch"):
+                st.session_state.pending_delete_id = None
+                st.rerun()
 
     st.divider()
     st.subheader("Controls")
