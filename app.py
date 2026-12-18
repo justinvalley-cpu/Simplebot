@@ -187,6 +187,14 @@ def get_bot_reply(user_text: str) -> str:
             "Try moving closer to your router or disconnecting devices you're not using. "
             "Restarting your router might also help."
         )
+    elif ("disconnect" in msg or "disconnecting" in msg or "dropping" in msg or "keeps dropping" in msg) and (
+        "wi fi" in msg or "wifi" in msg or "internet" in msg
+    ):
+        return (
+            "This usually happens when your Wi-Fi signal is weak or there's an issue with the connection. "
+            "Try moving closer to your router and restarting your computer. "
+            "If it keeps happening, your router or network settings might need to be checked."
+        )
     elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
         return (
             "1. First make sure your computer is plugged in and getting power "
