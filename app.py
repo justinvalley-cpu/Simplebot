@@ -197,6 +197,8 @@ def get_bot_reply(user_text: str) -> str:
         return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
     elif "programmers" in msg and "light bulb" in msg:
         return "None. That’s a hardware issue"
+    elif "biggest lie" in msg or ("terms" in msg and "conditions" in msg):
+        return 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         return "11 Students"
     else:
