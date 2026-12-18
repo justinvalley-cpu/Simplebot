@@ -199,6 +199,8 @@ def get_bot_reply(user_text: str) -> str:
         return "None. That’s a hardware issue"
     elif "biggest lie" in msg or ("terms" in msg and "conditions" in msg):
         return 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'
+    elif "frozen" in msg or ("let it go" in msg and ("computer" in msg or "company" in msg)):
+        return "Why were all the computers in the company frozen? Because they let IT go"
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         return "11 Students"
     else:
