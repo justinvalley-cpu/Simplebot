@@ -294,6 +294,15 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> tuple[str, str]:
         reply = "Look outside!"
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         reply = "11 Students"
+    elif (
+        ("account" in msg or "email" in msg or "login" in msg)
+        and ("hacked" in msg or "compromised" in msg or "breached" in msg or "stolen" in msg)
+    ) or ("was i hacked" in msg or "i think i was hacked" in msg):
+        reply = (
+            "Change your password right away using a device you trust. "
+            "Sign out of any devices or sessions you don't recognize, check your recovery email/forwarding settings, "
+            "and turn on two-factor authentication. If it's a school or work account, let IT know as soon as possible."
+        )
     elif "password" in msg and ("strong" in msg or "good" in msg or "safe" in msg or "make" in msg or "create" in msg):
         reply = (
             "A good password should be long, unique, and hard for someone else to guess. "
@@ -555,7 +564,7 @@ with st.sidebar:
             "- Computer won't turn on / slow PC\n"
             "- Connect to Wi-Fi / dropping / slow / down\n"
             "- Install software & laptop pick\n"
-            "- 16-char password rules\n"
+            "- 16-char password rules & hacked accounts\n"
             "- IT JR student count & IT jokes"
         )
 
