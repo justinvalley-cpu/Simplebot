@@ -1,13 +1,31 @@
 import re
+import uuid
 import streamlit as st
 
 st.title("🤖 SimpleBot")
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
-if "last_msg_id" not in st.session_state:
-    st.session_state.last_msg_id = None
+def make_chat(title: str = "New Chat") -> dict:
+    return {
+        "id": str(uuid.uuid4())[:8],
+        "title": title,
+        "messages": [],
+        "last_msg_id": None,
+    }
+
+
+def ensure_chat_state() -> None:
+    if "chats" not in st.session_state or not st.session_state.chats:
+        first_chat = make_chat()
+        st.session_state.chats = {first_chat["id"]: first_chat}
+        st.session_state.chat_order = [first_chat["id"]]
+        st.session_state.active_chat_id = first_chat["id"]
+    elif st.session_state.get("active_chat_id") not in st.session_state.chats:
+        st.session_state.active_chat_id = st.session_state.chat_order[0]
+
+
+ensure_chat_state()
+active_chat = st.session_state.chats[st.session_state.active_chat_id]
 
 # 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
 st.html("""
@@ -151,9 +169,11 @@ export default function(component) {
 }
 """
 
+
 def normalize_msg(user_text: str) -> str:
     cleaned = re.sub(r"[^a-z0-9\s]", " ", user_text.lower())
     return " ".join(cleaned.split())
+
 
 def get_joke_reply(msg: str) -> str | None:
     if "funny activities" in msg or ("network" in msg and "bar" in msg):
@@ -171,6 +191,7 @@ def get_joke_reply(msg: str) -> str | None:
     elif "joke" in msg:
         return "Why do programmers prefer dark mode? Because light attracts bugs!"
     return None
+
 
 def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
     msg = normalize_msg(user_text)
@@ -264,11 +285,50 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
             return joke
         return "I'm still learning!"
 
+
+def append_turn(chat: dict, user_text: str, mode: str) -> None:
+    if not chat["messages"]:
+        short_title = user_text.strip()[:32]
+        chat["title"] = short_title + ("..." if len(user_text.strip()) > 32 else "")
+    bot_reply = get_bot_reply(user_text, mode=mode)
+    chat["messages"].append({"role": "user", "content": user_text})
+    chat["messages"].append({"role": "assistant", "content": bot_reply})
+
+
 with st.sidebar:
+    st.subheader("Chats")
+    if st.button("+ New Chat", key="new_chat", width="stretch"):
+        new_chat = make_chat()
+        st.session_state.chats[new_chat["id"]] = new_chat
+        st.session_state.chat_order.insert(0, new_chat["id"])
+        st.session_state.active_chat_id = new_chat["id"]
+        st.rerun()
+
+    for chat_id in st.session_state.chat_order:
+        chat = st.session_state.chats.get(chat_id)
+        if not chat:
+            continue
+        is_active = chat_id == st.session_state.active_chat_id
+        label = f"▸ {chat['title']}" if is_active else chat["title"]
+        cols = st.columns([0.82, 0.18])
+        if cols[0].button(label, key=f"open_{chat_id}", width="stretch"):
+            st.session_state.active_chat_id = chat_id
+            st.rerun()
+        if len(st.session_state.chat_order) > 1 and cols[1].button(
+            "✕", key=f"del_{chat_id}", help="Delete chat"
+        ):
+            st.session_state.chat_order.remove(chat_id)
+            del st.session_state.chats[chat_id]
+            if st.session_state.active_chat_id == chat_id:
+                st.session_state.active_chat_id = st.session_state.chat_order[0]
+            st.rerun()
+
+    st.divider()
     st.subheader("Controls")
     if st.button("Clear Chat", key="clear_chat", width="stretch"):
-        st.session_state.messages = []
-        st.session_state.last_msg_id = None
+        active_chat["messages"] = []
+        active_chat["last_msg_id"] = None
+        active_chat["title"] = "New Chat"
         st.rerun()
 
     bot_mode = st.radio(
@@ -278,27 +338,27 @@ with st.sidebar:
     )
     show_debug = st.toggle("Show normalized text", value=False, key="show_debug")
 
-    turns = len(st.session_state.messages) // 2
+    turns = len(active_chat["messages"]) // 2
     st.metric("Conversation Turns", turns)
 
-    if st.session_state.messages:
+    if active_chat["messages"]:
         txt_transcript = "\n".join(
-            f"{m['role'].upper()}: {m['content']}" for m in st.session_state.messages
+            f"{m['role'].upper()}: {m['content']}" for m in active_chat["messages"]
         )
         md_transcript = "\n\n".join(
-            f"**{m['role'].title()}:** {m['content']}" for m in st.session_state.messages
+            f"**{m['role'].title()}:** {m['content']}" for m in active_chat["messages"]
         )
         st.download_button(
             "Download Chat (.txt)",
             data=txt_transcript,
-            file_name="simplebot_chat.txt",
+            file_name=f"simplebot_{active_chat['id']}.txt",
             mime="text/plain",
             width="stretch",
         )
         st.download_button(
             "Download Chat (.md)",
             data=md_transcript,
-            file_name="simplebot_chat.md",
+            file_name=f"simplebot_{active_chat['id']}.md",
             mime="text/markdown",
             width="stretch",
         )
@@ -312,10 +372,7 @@ with st.sidebar:
         "Tell me a joke",
     ]:
         if st.button(sample, key=f"sample_{sample}", width="stretch"):
-            st.session_state.messages.append({"role": "user", "content": sample})
-            st.session_state.messages.append(
-                {"role": "assistant", "content": get_bot_reply(sample, mode=bot_mode)}
-            )
+            append_turn(active_chat, sample, mode=bot_mode)
             st.rerun()
 
     with st.expander("Topics I know"):
@@ -343,13 +400,11 @@ submission = getattr(result, "submission", None)
 sub_id = submission.get("id") if isinstance(submission, dict) else None
 sub_text = (submission.get("text") or "").strip() if isinstance(submission, dict) else ""
 
-if sub_text and sub_id and sub_id != st.session_state.last_msg_id:
-    st.session_state.last_msg_id = sub_id
-    bot_reply = get_bot_reply(sub_text, mode=st.session_state.get("bot_mode", "IT Help"))
-    st.session_state.messages.append({"role": "user", "content": sub_text})
-    st.session_state.messages.append({"role": "assistant", "content": bot_reply})
+if sub_text and sub_id and sub_id != active_chat["last_msg_id"]:
+    active_chat["last_msg_id"] = sub_id
+    append_turn(active_chat, sub_text, mode=st.session_state.get("bot_mode", "IT Help"))
 
-for item in st.session_state.messages:
+for item in active_chat["messages"]:
     with st.chat_message(item["role"]):
         st.write(item["content"])
         if item["role"] == "user" and st.session_state.get("show_debug"):
