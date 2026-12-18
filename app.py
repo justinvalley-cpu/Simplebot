@@ -119,14 +119,9 @@ export default function(component) {
 
     const input = parentElement.querySelector("#chatbox");
     const button = parentElement.querySelector("#send");
-    let seq = 0;
+    if (!input || !button) return;
 
-    function focusInput() {
-        requestAnimationFrame(() => {
-            input.focus({ preventScroll: true });
-            setTimeout(() => input.focus({ preventScroll: true }), 80);
-        });
-    }
+    let seq = 0;
 
     function sendMessage() {
         const text = input.value.trim();
@@ -140,7 +135,9 @@ export default function(component) {
             id: `${Date.now()}-${seq}`
         });
 
-        focusInput();
+        requestAnimationFrame(() => {
+            input.focus({ preventScroll: true });
+        });
     }
 
     button.addEventListener("click", sendMessage);
@@ -257,11 +254,11 @@ def get_bot_reply(user_text: str) -> str:
     else:
         return "I'm still learning!"
 
-# Clear chat button (positioned cleanly above the bottom cover)
-if st.button("Clear Chat", key="clear_chat"):
-    st.session_state.messages = []
-    st.session_state.last_msg_id = None
-    st.rerun()
+with st.sidebar:
+    if st.button("Clear Chat", key="clear_chat"):
+        st.session_state.messages = []
+        st.session_state.last_msg_id = None
+        st.rerun()
 
 # 3. BOTTOM SECTION: Register & mount component, then handle submissions
 simplebot_input = st.components.v2.component(
@@ -276,12 +273,13 @@ result = simplebot_input(
 )
 
 submission = getattr(result, "submission", None)
+sub_id = submission.get("id") if isinstance(submission, dict) else None
+sub_text = (submission.get("text") or "").strip() if isinstance(submission, dict) else ""
 
-if submission and submission.get("text") and submission.get("id") != st.session_state.last_msg_id:
-    st.session_state.last_msg_id = submission["id"]
-    user_message = submission["text"]
-    bot_reply = get_bot_reply(user_message)
-    st.session_state.messages.append({"role": "user", "content": user_message})
+if sub_text and sub_id and sub_id != st.session_state.last_msg_id:
+    st.session_state.last_msg_id = sub_id
+    bot_reply = get_bot_reply(sub_text)
+    st.session_state.messages.append({"role": "user", "content": sub_text})
     st.session_state.messages.append({"role": "assistant", "content": bot_reply})
 
 for item in st.session_state.messages:
