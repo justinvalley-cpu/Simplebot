@@ -283,6 +283,7 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> tuple[str, str]:
             "of just ap open after it downloads."
         )
     elif "two-factor" in msg or "authentication" in msg or ("account security" in msg and ("what is" in msg or "2FA" in msg)):
+        elif "What is two-factor authentication?" in msg or "2FA" in msg:
         reply = (
             "Two-factor authentication is just an extra step to keep your account safe. "
             "After entering your password, you'll be asked to verify it's really you. "
