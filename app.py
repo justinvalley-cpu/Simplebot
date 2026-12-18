@@ -201,6 +201,8 @@ def get_bot_reply(user_text: str) -> str:
         return 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'
     elif "frozen" in msg or ("let it go" in msg and ("computer" in msg or "company" in msg)):
         return "Because they let IT go"
+    elif "base 8" in msg or "octal" in msg or ("7 10 11" in msg):
+        return "Why don’t jokes work in base 8? Because 7 10 11"
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         return "11 Students"
     else:
