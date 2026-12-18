@@ -170,6 +170,12 @@ def get_bot_reply(user_text: str) -> str:
             "If you're using a desktop, check that all the cables are connected properly. "
             "If it still won't turn on, you might need someone from IT to take a look."
         )
+    elif ("connect" in msg or "join" in msg) and ("wi fi" in msg or "wifi" in msg or "network" in msg):
+        return (
+            "Click the Wi-Fi icon on your computer and look for the network you want to connect to. "
+            "Select it, enter the password if it asks for one, and click Connect. "
+            "Once you're connected, you should be good to go."
+        )
     elif "slow" in msg and ("computer" in msg or "pc" in msg or "laptop" in msg):
         return (
             "1. Restart your computer. "
