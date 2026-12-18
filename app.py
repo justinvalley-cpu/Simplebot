@@ -173,6 +173,11 @@ def get_bot_reply(user_text: str) -> str:
             "for about 15 minutes then try turning it on again.) If not you may need to do more research "
             "or let a IT expert take a look at it."
         )
+    elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
+        return (
+            "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. "
+            "Try disconnecting and reconnecting to your network. If necessary, restart your router."
+        )
     elif "slow" in msg and ("computer" in msg or "pc" in msg or "laptop" in msg):
         return (
             "1. Restart your computer. "
