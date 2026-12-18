@@ -1,3 +1,4 @@
+import json
 import re
 import uuid
 import streamlit as st
@@ -15,8 +16,10 @@ def make_chat(title: str = "New Chat") -> dict:
     return {
         "id": str(uuid.uuid4())[:8],
         "title": title,
+        "pinned": False,
         "messages": [],
         "last_msg_id": None,
+        "last_mode_used": None,
     }
 
 
@@ -29,11 +32,15 @@ def ensure_chat_state() -> None:
     elif st.session_state.get("active_chat_id") not in st.session_state.chats:
         st.session_state.active_chat_id = st.session_state.chat_order[0]
 
+    for chat in st.session_state.chats.values():
+        chat.setdefault("pinned", False)
+        chat.setdefault("last_mode_used", None)
+
 
 ensure_chat_state()
 active_chat = st.session_state.chats[st.session_state.active_chat_id]
 
-# 1. TOP SECTION: Title styling (centered above the bottom input bar) + bottom spacing
+# 1. TOP SECTION: Title styling, sidebar visibility guard, bottom spacing, auto-scroll
 st.html("""
 <style>
 h1 {
@@ -45,6 +52,14 @@ h1 {
     width: 100%;
     margin: 0;
     z-index: 20;
+}
+
+/* Keep sidebar visible when expanded while preserving its collapse arrow */
+section[data-testid="stSidebar"][aria-expanded="true"] {
+    min-width: 280px;
+    max-width: 340px;
+    visibility: visible;
+    transform: none;
 }
 
 /* Solid dark cover so scrolling messages never show behind SimpleBot or the text box */
@@ -199,30 +214,30 @@ def get_joke_reply(msg: str) -> str | None:
     return None
 
 
-def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
+def get_bot_reply(user_text: str, mode: str = "IT Help") -> tuple[str, str]:
     msg = normalize_msg(user_text)
 
     if mode == "Jokes Only":
         joke = get_joke_reply(msg)
-        return joke or "Why do programmers prefer dark mode? Because light attracts bugs!"
+        return (joke or "Why do programmers prefer dark mode? Because light attracts bugs!"), "Jokes Only"
 
     if "hello" in msg:
-        return "Hey there! Ready to write some Python?"
+        reply = "Hey there! Ready to write some Python?"
     elif "best food to eat" in msg:
-        return "Pizza is the best food, no other food!"
+        reply = "Pizza is the best food, no other food!"
     elif "how are you doing" in msg:
-        return "I'm doing great! Is there anything you would like to ask me?"
+        reply = "I'm doing great! Is there anything you would like to ask me?"
     elif "can you answer my it questions" in msg:
-        return "I will try my best. Though keep in mind I am still learning"
+        reply = "I will try my best. Though keep in mind I am still learning"
     elif "why won t my computer turn on" in msg or ("computer" in msg and "turn on" in msg):
-        return (
+        reply = (
             "First, make sure your computer is plugged in and getting power. "
             "If you're using a laptop, plug in the charger and let it charge for a little while. "
             "If you're using a desktop, check that all the cables are connected properly. "
             "If it still won't turn on, you might need someone from IT to take a look."
         )
     elif "slow" in msg and ("computer" in msg or "pc" in msg or "laptop" in msg):
-        return (
+        reply = (
             "1. Restart your computer. "
             "2. Close programs you're not using. "
             "3. Open Task Manager (Ctrl + Shift + Esc). "
@@ -232,13 +247,13 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
             "7. Run a security scan using Windows Security."
         )
     elif ("connect" in msg or "join" in msg) and ("wi fi" in msg or "wifi" in msg or "network" in msg):
-        return (
+        reply = (
             "Click the Wi-Fi icon on your computer and look for the network you want to connect to. "
             "Select it, enter the password if it asks for one, and click Connect. "
             "Once you're connected, you should be good to go."
         )
     elif "slow" in msg and ("internet" in msg or "wi fi" in msg or "wifi" in msg):
-        return (
+        reply = (
             "A few things could be causing this. You might be too far from your router, "
             "or there could be too many devices using the internet at once. "
             "Try moving closer to your router or disconnecting devices you're not using. "
@@ -247,20 +262,20 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
     elif ("disconnect" in msg or "disconnecting" in msg or "dropping" in msg or "keeps dropping" in msg) and (
         "wi fi" in msg or "wifi" in msg or "internet" in msg
     ):
-        return (
+        reply = (
             "This usually happens when your Wi-Fi signal is weak or there's an issue with the connection. "
             "Try moving closer to your router and restarting your computer. "
             "If it keeps happening, your router or network settings might need to be checked."
         )
     elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
-        return (
+        reply = (
             "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. "
             "Try disconnecting and reconnecting to your network. If necessary, restart your router."
         )
     elif "i hate you" in msg:
-        return "Woah... Hate is a very strong word... What needs to be improved?"
+        reply = "Woah... Hate is a very strong word... What needs to be improved?"
     elif "how do i install software" in msg or "install software" in msg:
-        return (
+        reply = (
             "Open up one of the following you have on your decice: App Store, Play Store, Chrome Store, "
             "MS Store, or open up a web brower and download it from there. STEP 1: Find the software you "
             "want to download. STEP 2: Download the Software. STEP 3: Open your insallation file (only if "
@@ -268,7 +283,7 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
             "of just ap open after it downloads."
         )
     elif "what laptop do you recommend" in msg or ("recommend" in msg and "laptop" in msg):
-        return (
+        reply = (
             "I personally recommend my personal lapTop the Dell Insprion 14 2-in-1 2024 witn Intel Core 5. "
             "It's a good everyday workinng Laptop with 8gigs of ram which is good for a little more tasks "
             "then just basic webrowsing and email. I think it's a great Laptop for the vaule. If you were "
@@ -276,11 +291,11 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
             "year you researching this question."
         )
     elif "weather" in msg:
-        return "Look outside!"
+        reply = "Look outside!"
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
-        return "11 Students"
+        reply = "11 Students"
     elif "password" in msg and ("strong" in msg or "good" in msg or "safe" in msg or "make" in msg or "create" in msg):
-        return (
+        reply = (
             "A good password should be long, unique, and hard for someone else to guess. "
             "Try using at least 16 characters. Avoid things like your name, birthday, or \"123456.\" "
             "A password manager can help you create and remember strong passwords."
@@ -288,17 +303,28 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> str:
     else:
         joke = get_joke_reply(msg)
         if joke:
-            return joke
-        return "I'm still learning!"
+            return joke, "Joke Fallback"
+        reply = "I'm still learning!"
+    return reply, "IT Help"
 
 
 def append_turn(chat: dict, user_text: str, mode: str) -> None:
-    if not chat["messages"]:
+    if not chat["messages"] and chat["title"] == "New Chat":
         short_title = user_text.strip()[:32]
         chat["title"] = short_title + ("..." if len(user_text.strip()) > 32 else "")
-    bot_reply = get_bot_reply(user_text, mode=mode)
+    bot_reply, matched_mode = get_bot_reply(user_text, mode=mode)
+    chat["last_mode_used"] = matched_mode
     chat["messages"].append({"role": "user", "content": user_text})
     chat["messages"].append({"role": "assistant", "content": bot_reply})
+
+
+def matches_search(chat: dict, query: str) -> bool:
+    q = query.strip().lower()
+    if not q:
+        return True
+    if q in chat["title"].lower():
+        return True
+    return any(q in m["content"].lower() for m in chat["messages"])
 
 
 with st.sidebar:
@@ -315,6 +341,7 @@ with st.sidebar:
         st.session_state.chat_order.insert(0, new_chat["id"])
         st.session_state.active_chat_id = new_chat["id"]
         st.session_state.pending_delete_id = None
+        st.toast("Created a new chat.")
         st.rerun()
 
     if top_cols[1].button("Delete All", key="delete_all_chats", width="stretch"):
@@ -324,7 +351,15 @@ with st.sidebar:
         st.session_state.active_chat_id = fresh["id"]
         st.session_state.pending_delete_id = None
         st.session_state.last_deleted_chat = None
+        st.toast("Deleted all chats.")
         st.rerun()
+
+    search_query = st.text_input(
+        "Search chats",
+        placeholder="Filter by title or message...",
+        key="chat_search",
+        label_visibility="collapsed",
+    )
 
     if st.session_state.last_deleted_chat:
         deleted_chat, deleted_pos = st.session_state.last_deleted_chat
@@ -334,22 +369,42 @@ with st.sidebar:
             st.session_state.chat_order.insert(insert_at, deleted_chat["id"])
             st.session_state.active_chat_id = deleted_chat["id"]
             st.session_state.last_deleted_chat = None
+            st.toast("Restored deleted chat.")
             st.rerun()
 
-    for chat_id in list(st.session_state.chat_order):
-        chat = st.session_state.chats.get(chat_id)
-        if not chat:
-            continue
+    ordered_ids = [
+        cid for cid in st.session_state.chat_order if st.session_state.chats.get(cid, {}).get("pinned")
+    ] + [
+        cid for cid in st.session_state.chat_order if not st.session_state.chats.get(cid, {}).get("pinned")
+    ]
+
+    visible_ids = [
+        cid for cid in ordered_ids if cid in st.session_state.chats and matches_search(st.session_state.chats[cid], search_query)
+    ]
+
+    if not visible_ids:
+        st.caption("No matching chats.")
+
+    for chat_id in visible_ids:
+        chat = st.session_state.chats[chat_id]
         is_active = chat_id == st.session_state.active_chat_id
-        label = f"▸ {chat['title']}" if is_active else chat["title"]
-        cols = st.columns([0.82, 0.18])
+        pin_prefix = "📌 " if chat.get("pinned") else ""
+        active_prefix = "▸ " if is_active else ""
+        label = f"{active_prefix}{pin_prefix}{chat['title']}"
+
+        cols = st.columns([0.66, 0.16, 0.18])
         if cols[0].button(label, key=f"open_{chat_id}", width="stretch"):
             st.session_state.active_chat_id = chat_id
             st.session_state.pending_delete_id = None
             st.rerun()
 
+        pin_icon = "📍" if chat.get("pinned") else "☆"
+        if cols[1].button(pin_icon, key=f"pin_{chat_id}", help="Pin / unpin chat"):
+            chat["pinned"] = not chat.get("pinned", False)
+            st.rerun()
+
         if len(st.session_state.chat_order) > 1:
-            if cols[1].button("✕", key=f"del_{chat_id}", help="Delete chat"):
+            if cols[2].button("✕", key=f"del_{chat_id}", help="Delete chat"):
                 st.session_state.pending_delete_id = (
                     None if st.session_state.pending_delete_id == chat_id else chat_id
                 )
@@ -364,17 +419,77 @@ with st.sidebar:
                 if st.session_state.active_chat_id == chat_id:
                     st.session_state.active_chat_id = st.session_state.chat_order[0]
                 st.session_state.pending_delete_id = None
+                st.toast("Chat deleted.")
                 st.rerun()
             if confirm_cols[1].button("Cancel", key=f"cancel_del_{chat_id}", width="stretch"):
                 st.session_state.pending_delete_id = None
                 st.rerun()
+
+    with st.expander("Manage Chats"):
+        new_title = st.text_input(
+            "Rename active chat",
+            value=active_chat["title"],
+            key=f"rename_input_{active_chat['id']}",
+        )
+        if st.button("Save Title", key="save_chat_title", width="stretch"):
+            cleaned_title = new_title.strip()
+            if cleaned_title:
+                active_chat["title"] = cleaned_title[:60]
+                st.toast("Chat renamed.")
+                st.rerun()
+
+        backup_payload = json.dumps(
+            {
+                "chat_order": st.session_state.chat_order,
+                "active_chat_id": st.session_state.active_chat_id,
+                "chats": st.session_state.chats,
+            },
+            indent=2,
+        )
+        st.download_button(
+            "Backup All Chats (.json)",
+            data=backup_payload,
+            file_name="simplebot_backup.json",
+            mime="application/json",
+            width="stretch",
+        )
+
+        uploaded_backup = st.file_uploader(
+            "Restore backup (.json)",
+            type=["json"],
+            key="restore_chats_json",
+        )
+        if uploaded_backup is not None:
+            try:
+                data = json.load(uploaded_backup)
+                restored_chats = data.get("chats")
+                if isinstance(restored_chats, dict) and restored_chats:
+                    restored_order = [
+                        cid for cid in data.get("chat_order", []) if cid in restored_chats
+                    ] + [cid for cid in restored_chats if cid not in data.get("chat_order", [])]
+                    st.session_state.chats = restored_chats
+                    st.session_state.chat_order = restored_order
+                    active_id = data.get("active_chat_id")
+                    st.session_state.active_chat_id = (
+                        active_id if active_id in restored_chats else restored_order[0]
+                    )
+                    st.session_state.pending_delete_id = None
+                    st.session_state.last_deleted_chat = None
+                    st.toast("Restored chats backup.")
+                    st.rerun()
+                else:
+                    st.error("Invalid backup file format.")
+            except Exception as exc:
+                st.error(f"Could not restore backup: {exc}")
 
     st.divider()
     st.subheader("Controls")
     if st.button("Clear Chat", key="clear_chat", width="stretch"):
         active_chat["messages"] = []
         active_chat["last_msg_id"] = None
+        active_chat["last_mode_used"] = None
         active_chat["title"] = "New Chat"
+        st.toast("Cleared active chat.")
         st.rerun()
 
     bot_mode = st.radio(
@@ -385,7 +500,12 @@ with st.sidebar:
     show_debug = st.toggle("Show normalized text", value=False, key="show_debug")
 
     turns = len(active_chat["messages"]) // 2
-    st.metric("Conversation Turns", turns)
+    replies = sum(1 for m in active_chat["messages"] if m["role"] == "assistant")
+    m_cols = st.columns(2)
+    m_cols[0].metric("Turns", turns)
+    m_cols[1].metric("Replies", replies)
+    if active_chat.get("last_mode_used"):
+        st.caption(f"Last match: `{active_chat['last_mode_used']}`")
 
     if active_chat["messages"]:
         txt_transcript = "\n".join(
@@ -408,6 +528,15 @@ with st.sidebar:
             mime="text/markdown",
             width="stretch",
         )
+        with st.expander("Copy Transcript"):
+            st.code(txt_transcript, language="text")
+        last_assistant = next(
+            (m["content"] for m in reversed(active_chat["messages"]) if m["role"] == "assistant"),
+            None,
+        )
+        if last_assistant:
+            with st.expander("Copy Last Reply"):
+                st.code(last_assistant, language="text")
 
     st.divider()
     st.subheader("Try asking")
