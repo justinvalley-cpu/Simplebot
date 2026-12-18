@@ -181,7 +181,6 @@ def get_bot_reply(user_text: str) -> str:
             "4. Check if any program is using too much CPU or memory. "
             "5. Make sure you have enough free storage. "
             "6. Check for Windows updates. "
-            "7. Run a security scan using Windows Security."
         )
     elif "i hate you" in msg:
         return "Woah... Hate is a very strong word... What needs to be improved?"
