@@ -171,7 +171,7 @@ def get_bot_reply(user_text: str) -> str:
         return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
     elif "how many programmers does it take to change a light bulb?" in msg:
         return "None. That’s a hardware issue"
-    elif "how many students are in the IT JR shop?
+    elif "how many students are in the IT JR shop?" in msg:
         return "11 Students"
     else:
         return "I'm still learning!"
