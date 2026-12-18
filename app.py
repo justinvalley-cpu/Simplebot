@@ -193,7 +193,7 @@ def get_bot_reply(user_text: str) -> str:
         )
     elif "weather" in msg:
         return "Look outside!"
-    elif "what funny thins do you have to say?" in msg:
+    elif "what funny things do you have to say?" in msg:
         return "Why did the network administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
     elif "programmers" in msg and "light bulb" in msg:
         return "None. That’s a hardware issue"
