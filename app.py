@@ -173,10 +173,12 @@ def get_bot_reply(user_text: str) -> str:
             "for about 15 minutes then try turning it on again.) If not you may need to do more research "
             "or let a IT expert take a look at it."
         )
-    elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
+   elif "why won t my computer turn on" in msg or ("computer" in msg and "turn on" in msg):
         return (
-            "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. "
-            "Try disconnecting and reconnecting to your network. If necessary, restart your router."
+            "First, make sure your computer is plugged in and getting power. "
+            "If you're using a laptop, plug in the charger and let it charge for a little while. "
+            "If you're using a desktop, check that all the cables are connected properly. "
+            "If it still won't turn on, you might need someone from IT to take a look."
         )
     elif "slow" in msg and ("computer" in msg or "pc" in msg or "laptop" in msg):
         return (
