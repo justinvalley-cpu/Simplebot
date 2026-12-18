@@ -295,6 +295,15 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> tuple[str, str]:
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         reply = "11 Students"
     elif (
+        ("two factor" in msg or "2fa" in msg or "mfa" in msg or "multi factor" in msg)
+        or ("authentication" in msg and ("factor" in msg or "app" in msg or "security key" in msg))
+    ):
+        reply = (
+            "Two-factor authentication (2FA) is an extra security step to keep your account safe. "
+            "After entering your password, you'll be asked to verify it's really you—for example, "
+            "with a code from an authenticator app, a prompt on your device, or a hardware security key."
+        )
+    elif (
         ("account" in msg or "email" in msg or "login" in msg)
         and ("hacked" in msg or "compromised" in msg or "breached" in msg or "stolen" in msg)
     ) or ("was i hacked" in msg or "i think i was hacked" in msg):
