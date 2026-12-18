@@ -282,6 +282,12 @@ def get_bot_reply(user_text: str, mode: str = "IT Help") -> tuple[str, str]:
             "your on computer) But on your phone you just need to search for the app on your home screen "
             "of just ap open after it downloads."
         )
+    elif "two-factor" in msg or "authentication" in msg or ("account security" in msg and ("what is" in msg or "2FA" in msg)):
+        reply = (
+            "Two-factor authentication is just an extra step to keep your account safe. "
+            "After entering your password, you'll be asked to verify it's really you. "
+            "This might mean entering a code from an app or using a security key. "
+        )
     elif "what laptop do you recommend" in msg or ("recommend" in msg and "laptop" in msg):
         reply = (
             "I personally recommend my personal lapTop the Dell Insprion 14 2-in-1 2024 witn Intel Core 5. "
