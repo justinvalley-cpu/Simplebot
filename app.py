@@ -180,6 +180,13 @@ def get_bot_reply(user_text: str) -> str:
             "6. Check for Windows updates. "
             "7. Run a security scan using Windows Security."
         )
+    elif ("slow" in msg and ("internet" in msg or "wi fi" in msg or "wifi" in msg)):
+        return (
+            "A few things could be causing this. You might be too far from your router, "
+            "or there could be too many devices using the internet at once. "
+            "Try moving closer to your router or disconnecting devices you're not using. "
+            "Restarting your router might also help."
+        )
     elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
         return (
             "1. First make sure your computer is plugged in and getting power "
