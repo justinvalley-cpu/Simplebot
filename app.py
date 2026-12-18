@@ -257,6 +257,12 @@ def get_bot_reply(user_text: str) -> str:
     else:
         return "I'm still learning!"
 
+# Clear chat button (positioned cleanly above the bottom cover)
+if st.button("Clear Chat", key="clear_chat"):
+    st.session_state.messages = []
+    st.session_state.last_msg_id = None
+    st.rerun()
+
 # 3. BOTTOM SECTION: Register & mount component, then handle submissions
 simplebot_input = st.components.v2.component(
     "simplebot_input",
