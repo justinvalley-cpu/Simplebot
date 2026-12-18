@@ -242,6 +242,12 @@ def get_bot_reply(user_text: str) -> str:
         return 'What does a networking seal say? “Arp! Arp! Arp!”'
     elif "it jr" in msg and ("student" in msg or "how many" in msg or "shop" in msg):
         return "11 Students"
+    elif "password" in msg and ("strong" in msg or "good" in msg or "safe" in msg or "make" in msg or "create" in msg):
+        return (
+            "A good password should be long, unique, and hard for someone else to guess. "
+            "Try using at least 16 characters. Avoid things like your name, birthday, or \"123456.\" "
+            "A password manager can help you create and remember strong passwords."
+        )
     else:
         return "I'm still learning!"
 
