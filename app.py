@@ -183,7 +183,7 @@ def get_bot_reply(user_text: str) -> str:
     elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
         return (
             "1. First make sure your computer is plugged in and getting power "
-            "2. If you're using a laptop, plug in the charger and let it charge for a little while ."
+            "2. If you're using a laptop, plug in the charger and let it charge for a little while. "
             "3. If you're using a desktop, check that all the cables are connected properly. "
             "4. If it still won't turn on, you might need someone from IT to take a look. "
         )
