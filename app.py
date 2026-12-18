@@ -173,6 +173,16 @@ def get_bot_reply(user_text: str) -> str:
             "for about 15 minutes then try turning it on again.) If not you may need to do more research "
             "or let a IT expert take a look at it."
         )
+    elif "slow" in msg and ("computer" in msg or "pc" in msg or "laptop" in msg):
+        return (
+            "1. Restart your computer. "
+            "2. Close programs you're not using. "
+            "3. Open Task Manager (Ctrl + Shift + Esc). "
+            "4. Check if any program is using too much CPU or memory. "
+            "5. Make sure you have enough free storage. "
+            "6. Check for Windows updates. "
+            "7. Run a security scan using Windows Security."
+        )
     elif "i hate you" in msg:
         return "Woah... Hate is a very strong word... What needs to be improved?"
     elif "how do i install software" in msg or "install software" in msg:
@@ -183,7 +193,7 @@ def get_bot_reply(user_text: str) -> str:
             "your on computer) But on your phone you just need to search for the app on your home screen "
             "of just ap open after it downloads."
         )
-    elif "what laptop do you recommend" in msg or "recommend" in msg and "laptop" in msg:
+    elif "what laptop do you recommend" in msg or ("recommend" in msg and "laptop" in msg):
         return (
             "I personally recommend my personal lapTop the Dell Insprion 14 2-in-1 2024 witn Intel Core 5. "
             "It's a good everyday workinng Laptop with 8gigs of ram which is good for a little more tasks "
@@ -194,13 +204,13 @@ def get_bot_reply(user_text: str) -> str:
     elif "weather" in msg:
         return "Look outside!"
     elif "funny activities" in msg:
-        return "Why did the network administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
+        return "Why did the newwork administrator get kicked out of a bar? Becuase he kept trying to ping the bartender"
     elif "programmers" in msg and "light bulb" in msg:
         return "None. That’s a hardware issue"
     elif "biggest lie" in msg or ("terms" in msg and "conditions" in msg):
         return 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'
     elif "frozen" in msg or ("let it go" in msg and ("computer" in msg or "company" in msg)):
-        return "Because they let IT go"
+        return "Why were all the computers in the company frozen? Because they let IT go"
     elif "base 8" in msg or "octal" in msg or ("7 10 11" in msg):
         return "Why don’t jokes work in base 8? Because 7 10 11"
     elif "seal" in msg or "arp" in msg:
