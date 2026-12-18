@@ -121,18 +121,26 @@ export default function(component) {
     const button = parentElement.querySelector("#send");
     let seq = 0;
 
+    function focusInput() {
+        requestAnimationFrame(() => {
+            input.focus({ preventScroll: true });
+            setTimeout(() => input.focus({ preventScroll: true }), 80);
+        });
+    }
+
     function sendMessage() {
         const text = input.value.trim();
         if (!text) return;
 
         input.value = "";
-        input.blur();
         seq += 1;
 
         setTriggerValue("submission", {
             text: text,
             id: `${Date.now()}-${seq}`
         });
+
+        focusInput();
     }
 
     button.addEventListener("click", sendMessage);
@@ -170,12 +178,6 @@ def get_bot_reply(user_text: str) -> str:
             "If you're using a desktop, check that all the cables are connected properly. "
             "If it still won't turn on, you might need someone from IT to take a look."
         )
-    elif ("connect" in msg or "join" in msg) and ("wi fi" in msg or "wifi" in msg or "network" in msg):
-        return (
-            "Click the Wi-Fi icon on your computer and look for the network you want to connect to. "
-            "Select it, enter the password if it asks for one, and click Connect. "
-            "Once you're connected, you should be good to go."
-        )
     elif "slow" in msg and ("computer" in msg or "pc" in msg or "laptop" in msg):
         return (
             "1. Restart your computer. "
@@ -186,7 +188,13 @@ def get_bot_reply(user_text: str) -> str:
             "6. Check for Windows updates. "
             "7. Run a security scan using Windows Security."
         )
-    elif ("slow" in msg and ("internet" in msg or "wi fi" in msg or "wifi" in msg)):
+    elif ("connect" in msg or "join" in msg) and ("wi fi" in msg or "wifi" in msg or "network" in msg):
+        return (
+            "Click the Wi-Fi icon on your computer and look for the network you want to connect to. "
+            "Select it, enter the password if it asks for one, and click Connect. "
+            "Once you're connected, you should be good to go."
+        )
+    elif "slow" in msg and ("internet" in msg or "wi fi" in msg or "wifi" in msg):
         return (
             "A few things could be causing this. You might be too far from your router, "
             "or there could be too many devices using the internet at once. "
@@ -203,10 +211,8 @@ def get_bot_reply(user_text: str) -> str:
         )
     elif "wi fi" in msg or "wifi" in msg or ("internet" in msg and ("not working" in msg or "down" in msg)):
         return (
-            "1. First make sure your computer is plugged in and getting power "
-            "2. If you're using a laptop, plug in the charger and let it charge for a little while. "
-            "3. If you're using a desktop, check that all the cables are connected properly. "
-            "4. If it still won't turn on, you might need someone from IT to take a look. "
+            "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. "
+            "Try disconnecting and reconnecting to your network. If necessary, restart your router."
         )
     elif "i hate you" in msg:
         return "Woah... Hate is a very strong word... What needs to be improved?"
