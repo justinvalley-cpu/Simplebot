@@ -15,7 +15,7 @@ st.title("🤖 SimpleBot")
 JOKES = [
     (["network", "bar"], "Why did the network administrator get kicked out of a bar? Because he kept trying to ping the bartender."),
     (["programmers", "light bulb"], "None. That’s a hardware issue."),
-    (["terms", "biggest", "lie"], 'What’s the biggest lie in the universe? “I have read and agree to the Terms & Conditions.”'),
+    (["terms", "biggest", "lie"], '"I have read and agree to the Terms & Conditions.”'),
     (["frozen", "company"], "Why were all the computers in the company frozen? Because they let IT go."),
     (["base 8", "octal", "7 10 11"], "Why don’t jokes work in base 8? Because 7 10 11."),
     (["seal", "arp"], "What does a networking seal say? “Arp! Arp! Arp!”"),
