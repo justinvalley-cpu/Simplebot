@@ -65,7 +65,7 @@ IT_REPLIES = [
         "I personally recommend my personal laptop, the Dell Inspiron 14 2-in-1 2024 with Intel Core 5. It's a good everyday working laptop with 8 gigs of RAM for a little more than basic browsing and email. If buying today, consider the latest version of that model for the current year.",
     ),
     (["weather"], "Look outside!"),
-    ([("it jr", ("student", "how many", "shop"))], "11 Students"),
+    ([("it jr", ("student", "how many", "shop"))], "11 Students")
     (
         ["two factor", "2fa", "mfa", "multi factor", ("authentication", ("factor", "app", "security key"))],
         "Two-factor authentication (2FA) is an extra security step to keep your account safe. After entering your password, you'll be asked to verify it's really you—for example, with a code from an authenticator app, a prompt on your device, or a hardware security key.",
