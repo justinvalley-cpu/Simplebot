@@ -42,12 +42,6 @@ IT_REPLIES = [
     (["help"],'How may I assist you today?'),
    ([("enjoy", ("it", "what is there", "about"))], "There are many thing to enjoy about Information Technology: Creative Problem-Solving, Continuous Learning, Impact and Innovation, Collaboration and Networking, Flexibility and Remote Work, Samll Daily Jobs, Personal Growth and Confidence, Exploration and Experimentation"),
     ([("do you", ("recommend", "it", "as a career"))], "Yes, I personally recommend Information Technology, becuase I really enjoy doing it myself, and I my favorite part about it is being able to help people who don't know how to configure setting on there devices, setting new devices up for them, or just have a question I can answer for them. I really feel I make a difference when I help people out when it comes to Information Technology realated issues."),
-faq_rules = [
-    (
-        ("why", "did", "my", "email", "not", "send"),
-        "Check your Outbox/Drafts and any bounce notices, and confirm the recipient address and attachment size.",
-    ),
-]
     faq_rules = [
     (
         ("why", "is", "my", "printer", "offline"),
