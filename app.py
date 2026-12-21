@@ -40,7 +40,7 @@ IT_REPLIES = [
     ([(("account", "email", "login"), ("hacked", "compromised", "breached", "stolen")), "was i hacked", "i think i was hacked"], "Change your password right away using a device you trust. Sign out of any devices or sessions you don't recognize, check your recovery email/forwarding settings, and turn on two-factor authentication. If it's a school or work account, let IT know as soon as possible."),
     ([("password", ("strong", "good", "safe", "make", "create"))], 'A good password should be long, unique, and hard for someone else to guess. Try using at least 16 characters. Avoid things like your name, birthday, or "123456." A password manager can help you create and remember strong passwords.'),
     (["help"],'How may I assist you today?'),
-   ([("enjoy", ("it", "what is there", "about"))], "There are many thing to enjoy about IT: Creative Problem-Solving, Continuous Learning, Impact and Innovation, Collaboration and Networking, Flexibility and Remote Work, Samll Daily Jobs, Personal Growth and Confidence, Exploration and Experimentation"),
+   ([("enjoy", ("it", "what is there", "about"))], "There are many thing to enjoy about Information Technology: Creative Problem-Solving, Continuous Learning, Impact and Innovation, Collaboration and Networking, Flexibility and Remote Work, Samll Daily Jobs, Personal Growth and Confidence, Exploration and Experimentation"),
 ]
 
 
