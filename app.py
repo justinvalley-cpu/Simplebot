@@ -9,18 +9,30 @@ st.html("""
 <script>
 (function() {
     const doc = window.parent.document;
+
+    function hideKeyboard() {
+        setTimeout(() => {
+            const input = doc.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
+            if (input) {
+                input.blur();
+            }
+        }, 200);
+    }
+
     doc.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey && e.target.closest('[data-testid="stChatInput"]')) {
-            setTimeout(() => {
-                const input = doc.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
-                if (input) input.blur();
-            }, 50);
+            hideKeyboard();
+        }
+    }, true);
+
+    doc.addEventListener("click", (e) => {
+        if (e.target.closest('[data-testid="stChatInput"] button')) {
+            hideKeyboard();
         }
     }, true);
 })();
 </script>
 """)
-
 # =====================================================================
 # 1. QUESTIONS & ANSWERS
 # Format: "what the user types": "how you want it answered"
