@@ -33,7 +33,7 @@ RESPONSES = {
     "what makes a strong password?": "Use a long, unique password (16+ characters), avoid personal info or common passwords, and use a password manager.",
     "how many it jr students?": "11 Students.",
     "tell me a joke": "Why do programmers prefer dark mode? Because light attracts bugs!",
-    "Why is my computer running slow or freezing?": "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device.",
+    "why is my computer running slow or freezing?": "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device.",
     "where did my deleted or missing file go?": "Check the recycle bin or check your download to see if you accually downloaded the file.",
     "why isn't my email updating?": "Try refreshing the page to see if that works.",
 }
