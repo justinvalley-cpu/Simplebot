@@ -56,7 +56,7 @@ QA = [
     ("base 8, octal, 7 10 11", "Why don’t jokes work in base 8? Because 7 10 11."),
     ("seal + arp", "What does a networking seal say? “Arp! Arp! Arp!”"),
     ("joke", "Why do programmers prefer dark mode? Because light attracts bugs!"),
-    ("open + shared + folder + app", 'This issue usually happens when someone doesn't have the right permissions or needs approval to access something."),
+    ("open + shared + folder + app", 'This issue usually happens when someone doesn't have the right permissions or needs approval to access something.'),
 ]
 
 
