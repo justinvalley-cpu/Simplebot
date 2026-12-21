@@ -48,7 +48,6 @@ IT_REPLIES = [
         "Check power/cables, confirm Wi-Fi/IP connectivity, and clear stuck jobs in the print queue.",
     ),
 ]
-]
 
 
 def make_chat(title: str = "New Chat") -> dict:
