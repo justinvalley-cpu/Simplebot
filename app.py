@@ -44,8 +44,9 @@ IT_REPLIES = [
     ([("do you", ("recommend", "it", "as a career"))], "Yes, I personally recommend Information Technology, becuase I really enjoy doing it myself, and I my favorite part about it is being able to help people who don't know how to configure setting on there devices, setting new devices up for them, or just have a question I can answer for them. I really feel I make a difference when I help people out when it comes to Information Technology realated issues."),
     ([("why", ("did", "my", "email not send"))], 
      'Check your "Spam/Junk" email, make sure you inputted the right email address.',)
-    ([("why", ("is", "my", "printer offline"))], 
-     'Reset cables/power.',)
+    faq_rules = [
+    (("why", "is", "my", "printer", "offline"),
+        "Check power/cables, confirm Wi-Fi/IP connectivity, and clear stuck jobs in the print queue.",)
 ]
 
 
