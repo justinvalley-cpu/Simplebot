@@ -34,8 +34,8 @@ RESPONSES = {
     "how many it jr students?": "11 Students.",
     "tell me a joke": "Why do programmers prefer dark mode? Because light attracts bugs!",
     "Why is my computer running slow or freezing?": "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device.",
-    "Where did my deleted or missing file go?": "Check the recycle bin or check your download to see if you accually downloaded the file.",
-    "Why isn't my email updating?": "Try refreshing the page to see if that works.",
+    "where did my deleted or missing file go?": "Check the recycle bin or check your download to see if you accually downloaded the file.",
+    "why isn't my email updating?": "Try refreshing the page to see if that works.",
 }
 
 SAMPLE_QUESTIONS = [
