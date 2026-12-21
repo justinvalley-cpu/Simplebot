@@ -8,28 +8,35 @@ st.title("🤖 SimpleBot")
 st.html("""
 <script>
 (function() {
-    const doc = window.parent.document;
+    const targets = [document];
+    try {
+        if (window.parent && window.parent.document && window.parent.document !== document) {
+            targets.push(window.parent.document);
+        }
+    } catch (e) {}
 
-    function hideKeyboard() {
-        setTimeout(() => {
-            const input = doc.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
-            if (input) {
-                input.blur();
-            }
-        }, 200);
+    function blurChatInput() {
+        for (const d of targets) {
+            const el = d.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
+            if (el) el.blur();
+        }
     }
 
-    doc.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey && e.target.closest('[data-testid="stChatInput"]')) {
-            hideKeyboard();
-        }
-    }, true);
+    for (const d of targets) {
+        d.addEventListener("pointerup", (e) => {
+            if (e.target.closest('[data-testid="stChatInput"] button')) {
+                setTimeout(blurChatInput, 100);
+                setTimeout(blurChatInput, 400);
+            }
+        }, true);
 
-    doc.addEventListener("click", (e) => {
-        if (e.target.closest('[data-testid="stChatInput"] button')) {
-            hideKeyboard();
-        }
-    }, true);
+        d.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey && e.target.closest('[data-testid="stChatInput"]')) {
+                setTimeout(blurChatInput, 100);
+                setTimeout(blurChatInput, 400);
+            }
+        }, true);
+    }
 })();
 </script>
 """)
