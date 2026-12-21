@@ -45,7 +45,7 @@ IT_REPLIES = [
     ([("why", ("did", "my", "email not send"))], 
      'Check your "Spam/Junk" email, make sure you inputted the right email address.',)
     ([("why", ("is", "my", "printer offline"))], 
-     'Reseat cables/power.',)
+     'Reset cables/power.',)
 ]
 
 
