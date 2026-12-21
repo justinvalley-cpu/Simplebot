@@ -45,8 +45,11 @@ IT_REPLIES = [
     ([("why", ("did", "my", "email not send"))], 
      'Check your "Spam/Junk" email, make sure you inputted the right email address.',)
     faq_rules = [
-    (("why", "is", "my", "printer", "offline"),
-        "Check power/cables, confirm Wi-Fi/IP connectivity, and clear stuck jobs in the print queue.",)
+    (
+        ("why", "is", "my", "printer", "offline"),
+        "Check power/cables, confirm Wi-Fi/IP connectivity, and clear stuck jobs in the print queue.",
+    ),
+]
 ]
 
 
