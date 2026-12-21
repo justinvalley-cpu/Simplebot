@@ -15,25 +15,35 @@ st.html("""
         }
     } catch (e) {}
 
-    function blurChatInput() {
+    let justSent = false;
+
+    function triggerBlur() {
+        justSent = true;
         for (const d of targets) {
             const el = d.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
             if (el) el.blur();
         }
+        setTimeout(() => { justSent = false; }, 1200);
     }
 
     for (const d of targets) {
         d.addEventListener("pointerup", (e) => {
             if (e.target.closest('[data-testid="stChatInput"] button')) {
-                setTimeout(blurChatInput, 100);
-                setTimeout(blurChatInput, 400);
+                setTimeout(triggerBlur, 150);
+                setTimeout(triggerBlur, 500);
             }
         }, true);
 
         d.addEventListener("keydown", (e) => {
             if (e.key === "Enter" && !e.shiftKey && e.target.closest('[data-testid="stChatInput"]')) {
-                setTimeout(blurChatInput, 100);
-                setTimeout(blurChatInput, 400);
+                setTimeout(triggerBlur, 150);
+                setTimeout(triggerBlur, 500);
+            }
+        }, true);
+
+        d.addEventListener("focusin", (e) => {
+            if (justSent && e.target.matches('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input')) {
+                setTimeout(() => e.target.blur(), 50);
             }
         }, true);
     }
