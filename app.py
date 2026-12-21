@@ -25,26 +25,73 @@ IT_REPLIES = [
     (["best food to eat"], "Pizza is the best food, no other food!"),
     (["how are you doing"], "I'm doing great! Is there anything you would like to ask me?"),
     (["can you answer my it questions"], "I will try my best. Though keep in mind I am still learning."),
-    (["why won t my computer turn on", ("computer", "turn on")], "First, make sure your computer is plugged in and getting power. If you're using a laptop, plug in the charger and let it charge for a little while. If you're using a desktop, check that all the cables are connected properly. If it still won't turn on, you might need someone from IT to take a look."),
-    ([("slow", ("computer", "pc", "laptop"))], "1. Restart your computer. 2. Close programs you're not using. 3. Open Task Manager (Ctrl + Shift + Esc). 4. Check if any program is using too much CPU or memory. 5. Make sure you have enough free storage. 6. Check for Windows updates. 7. Run a security scan using Windows Security."),
-    ([(("connect", "join"), ("wi fi", "wifi", "network"))], "Click the Wi-Fi icon on your computer and look for the network you want to connect to. Select it, enter the password if it asks for one, and click Connect. Once you're connected, you should be good to go."),
-    ([("slow", ("internet", "wi fi", "wifi"))], "A few things could be causing this. You might be too far from your router, or there could be too many devices using the internet at once. Try moving closer to your router or disconnecting devices you're not using. Restarting your router might also help."),
-    ([(("disconnect", "disconnecting", "dropping", "keeps dropping"), ("wi fi", "wifi", "internet"))], "This usually happens when your Wi-Fi signal is weak or there's an issue with the connection. Try moving closer to your router and restarting your computer. If it keeps happening, your router or network settings might need to be checked."),
-    (["wi fi", "wifi", ("internet", ("not working", "down"))], "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. Try disconnecting and reconnecting to your network. If necessary, restart your router."),
+    (
+        ["why won t my computer turn on", ("computer", "turn on")],
+        "First, make sure your computer is plugged in and getting power. If you're using a laptop, plug in the charger and let it charge for a little while. If you're using a desktop, check that all the cables are connected properly. If it still won't turn on, you might need someone from IT to take a look.",
+    ),
+    (
+        [("slow", ("computer", "pc", "laptop"))],
+        "1. Restart your computer. 2. Close programs you're not using. 3. Open Task Manager (Ctrl + Shift + Esc). 4. Check if any program is using too much CPU or memory. 5. Make sure you have enough free storage. 6. Check for Windows updates. 7. Run a security scan using Windows Security.",
+    ),
+    (
+        [(("connect", "join"), ("wi fi", "wifi", "network"))],
+        "Click the Wi-Fi icon on your computer and look for the network you want to connect to. Select it, enter the password if it asks for one, and click Connect. Once you're connected, you should be good to go.",
+    ),
+    (
+        [("slow", ("internet", "wi fi", "wifi"))],
+        "A few things could be causing this. You might be too far from your router, or there could be too many devices using the internet at once. Try moving closer to your router or disconnecting devices you're not using. Restarting your router might also help.",
+    ),
+    (
+        [(("disconnect", "disconnecting", "dropping", "keeps dropping"), ("wi fi", "wifi", "internet"))],
+        "This usually happens when your Wi-Fi signal is weak or there's an issue with the connection. Try moving closer to your router and restarting your computer. If it keeps happening, your router or network settings might need to be checked.",
+    ),
+    (
+        [
+            ("wi fi", "not working"),
+            ("wifi", "not working"),
+            ("wi fi", "down"),
+            ("wifi", "down"),
+            ("internet", ("not working", "down")),
+        ],
+        "Make sure Wi-Fi is enabled on your device and Airplane Mode is turned off. Try disconnecting and reconnecting to your network. If necessary, restart your router.",
+    ),
     (["i hate you"], "Woah... Hate is a very strong word... What needs to be improved?"),
-    (["how do i install software", "install software"], "Open up one of the following you have on your device: App Store, Play Store, Chrome Store, MS Store, or open up a web browser and download it from there. STEP 1: Find the software you want to download. STEP 2: Download the Software. STEP 3: Open your installation file (only if you're on computer), or open the app from your home screen/app list on your phone."),
-    (["what laptop do you recommend", ("recommend", "laptop")], "I personally recommend my personal laptop, the Dell Inspiron 14 2-in-1 2024 with Intel Core 5. It's a good everyday working laptop with 8 gigs of RAM for a little more than basic browsing and email. If buying today, consider the latest version of that model for the current year."),
+    (
+        ["how do i install software", "install software"],
+        "Open up one of the following you have on your device: App Store, Play Store, Chrome Store, MS Store, or open up a web browser and download it from there. STEP 1: Find the software you want to download. STEP 2: Download the Software. STEP 3: Open your installation file (only if you're on computer), or open the app from your home screen/app list on your phone.",
+    ),
+    (
+        ["what laptop do you recommend", ("recommend", "laptop")],
+        "I personally recommend my personal laptop, the Dell Inspiron 14 2-in-1 2024 with Intel Core 5. It's a good everyday working laptop with 8 gigs of RAM for a little more than basic browsing and email. If buying today, consider the latest version of that model for the current year.",
+    ),
     (["weather"], "Look outside!"),
     ([("it jr", ("student", "how many", "shop"))], "11 Students"),
-    (["two factor", "2fa", "mfa", "multi factor", ("authentication", ("factor", "app", "security key"))], "Two-factor authentication (2FA) is an extra security step to keep your account safe. After entering your password, you'll be asked to verify it's really you—for example, with a code from an authenticator app, a prompt on your device, or a hardware security key."),
-    ([(("account", "email", "login"), ("hacked", "compromised", "breached", "stolen")), "was i hacked", "i think i was hacked"], "Change your password right away using a device you trust. Sign out of any devices or sessions you don't recognize, check your recovery email/forwarding settings, and turn on two-factor authentication. If it's a school or work account, let IT know as soon as possible."),
-    ([("password", ("strong", "good", "safe", "make", "create"))], 'A good password should be long, unique, and hard for someone else to guess. Try using at least 16 characters. Avoid things like your name, birthday, or "123456." A password manager can help you create and remember strong passwords.'),
-    (["help"],'How may I assist you today?'),
-   ([("enjoy", ("it", "what is there", "about"))], "There are many thing to enjoy about Information Technology: Creative Problem-Solving, Continuous Learning, Impact and Innovation, Collaboration and Networking, Flexibility and Remote Work, Samll Daily Jobs, Personal Growth and Confidence, Exploration and Experimentation"),
-    ([("do you", ("recommend", "it", "as a career"))], "Yes, I personally recommend Information Technology, becuase I really enjoy doing it myself, and I my favorite part about it is being able to help people who don't know how to configure setting on there devices, setting new devices up for them, or just have a question I can answer for them. I really feel I make a difference when I help people out when it comes to Information Technology realated issues."),
-    ("why", "is", "my", "printer", "offline"), "Check power/cables, confirm Wi-Fi/IP connectivity, and clear stuck jobs in the print queue.",
+    (
+        ["two factor", "2fa", "mfa", "multi factor", ("authentication", ("factor", "app", "security key"))],
+        "Two-factor authentication (2FA) is an extra security step to keep your account safe. After entering your password, you'll be asked to verify it's really you—for example, with a code from an authenticator app, a prompt on your device, or a hardware security key.",
+    ),
+    (
+        [(("account", "email", "login"), ("hacked", "compromised", "breached", "stolen")), "was i hacked", "i think i was hacked"],
+        "Change your password right away using a device you trust. Sign out of any devices or sessions you don't recognize, check your recovery email/forwarding settings, and turn on two-factor authentication. If it's a school or work account, let IT know as soon as possible.",
+    ),
+    (
+        [("password", ("strong", "good", "safe", "make", "create"))],
+        'A good password should be long, unique, and hard for someone else to guess. Try using at least 16 characters. Avoid things like your name, birthday, or "123456." A password manager can help you create and remember strong passwords.',
+    ),
+    (["help"], "How may I assist you today?"),
+    (
+        [("enjoy", ("it", "what is there", "about"))],
+        "There are many things to enjoy about Information Technology: Creative Problem-Solving, Continuous Learning, Impact and Innovation, Collaboration and Networking, Flexibility and Remote Work, Small Daily Jobs, Personal Growth and Confidence, Exploration and Experimentation.",
+    ),
+    (
+        [("do you", ("recommend", "it", "as a career"))],
+        "Yes, I personally recommend Information Technology, because I really enjoy doing it myself, and my favorite part about it is being able to help people who don't know how to configure settings on their devices, setting new devices up for them, or just having a question I can answer for them. I really feel I make a difference when I help people out when it comes to Information Technology related issues.",
+    ),
+    (
+        ["why", "is", "my", "printer", "offline"],
+        "Check power/cables, confirm Wi-Fi/IP connectivity, and clear stuck jobs in the print queue.",
+    ),
 ]
-
 
 def make_chat(title: str = "New Chat") -> dict:
     return {
