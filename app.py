@@ -3,51 +3,7 @@ import streamlit as st
 
 st.set_page_config(page_title="SimpleBot", page_icon="🤖")
 st.title("🤖 SimpleBot")
-st.html("""
-<script>
-(function() {
-    const targets = [document];
-    try {
-        if (window.parent && window.parent.document && window.parent.document !== document) {
-            targets.push(window.parent.document);
-        }
-    } catch (e) {}
 
-    let justSent = false;
-
-    function triggerBlur() {
-        justSent = true;
-        for (const d of targets) {
-            const el = d.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
-            if (el) el.blur();
-        }
-        setTimeout(() => { justSent = false; }, 1200);
-    }
-
-    for (const d of targets) {
-        d.addEventListener("pointerup", (e) => {
-            if (e.target.closest('[data-testid="stChatInput"] button')) {
-                setTimeout(triggerBlur, 150);
-                setTimeout(triggerBlur, 500);
-            }
-        }, true);
-
-        d.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" && !e.shiftKey && e.target.closest('[data-testid="stChatInput"]')) {
-                setTimeout(triggerBlur, 150);
-                setTimeout(triggerBlur, 500);
-            }
-        }, true);
-
-        d.addEventListener("focusin", (e) => {
-            if (justSent && e.target.matches('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input')) {
-                setTimeout(() => e.target.blur(), 50);
-            }
-        }, true);
-    }
-})();
-</script>
-""")
 # Hide/blur the chat input box when a message is submitted (helps dismiss mobile keyboards)
 
 
