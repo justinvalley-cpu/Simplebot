@@ -4,6 +4,23 @@ import streamlit as st
 st.set_page_config(page_title="SimpleBot", page_icon="🤖")
 st.title("🤖 SimpleBot")
 
+# Hide/blur the chat input box when a message is submitted (helps dismiss mobile keyboards)
+st.html("""
+<script>
+(function() {
+    const doc = window.parent.document;
+    doc.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey && e.target.closest('[data-testid="stChatInput"]')) {
+            setTimeout(() => {
+                const input = doc.querySelector('[data-testid="stChatInput"] textarea, [data-testid="stChatInput"] input');
+                if (input) input.blur();
+            }, 50);
+        }
+    }, true);
+})();
+</script>
+""")
+
 # ---------------------------------------------------------------------------
 # ADD YOUR QUESTIONS AND ANSWERS HERE
 # Format: ("trigger1, trigger2", "Answer")
