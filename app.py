@@ -28,7 +28,7 @@ QA_PAIRS = [
     ("What's the hardest part about working in IT?", "Probably figuring out problems you've never seen before and keeping up with new technology."),
     ("Do you need a college degree to work in IT?", "Not always. Some jobs accept certifications and experience instead of a degree."),
     ("What's a good first IT job?", "Help desk technician is a good starting point because you learn how to troubleshoot different computer problems."),
-    ("How much do IT workers usually make?, "It depends on the job, location, and experience. Entry-level support jobs generally pay less than experienced networking or cybersecurity positions."),
+    ("How much do IT workers usually make?", "It depends on the job, location, and experience. Entry-level support jobs generally pay less than experienced networking or cybersecurity positions."),
     ("Is IT hard to learn?", "It can be challenging at first, but it gets easier when you practice and understand how things work."),
     ("What's the difference between IT and computer science?", "IT focuses more on managing and fixing technology, while computer science focuses more on programming and how computers work."),
     ("What skills should I learn before getting an IT job?", "Computer troubleshooting, networking basics, operating systems, cybersecurity basics, and communication skills."),
