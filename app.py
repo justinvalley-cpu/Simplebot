@@ -9,40 +9,59 @@ st.title("🤖 SimpleBot")
 
 # =====================================================================
 # 1. QUESTIONS & ANSWERS
-# Format: "what the user types": "how you want it answered"
+# Add ("question", "answer") pairs here.
+# Every pair works in chat, and the first 4 appear under "Try asking".
 # =====================================================================
-RESPONSES = {
-    "hello": "Hey there! Ready to learn some things about your IT related questions?",
-    "hi": "Hey there! Ready to write some Python?",
-    "how are you": "I'm doing great! Is there anything you would like to ask me?",
-    "why is my internet so slow?": "Move closer to the router, disconnect unused devices, or restart the router.",
-    "what makes a strong password?": "Use a long, unique password (16+ characters), avoid personal info or common passwords, and use a password manager.",
-    "how many it jr students?": "11 Students.",
-    "tell me a joke": "Why do programmers prefer dark mode? Because light attracts bugs!",
-    "why is my computer running slow or freezing?": "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device.",
-    "where did my deleted or missing file go?": "Check the recycle bin or check your download to see if you accually downloaded the file.",
-    "why isn't my email updating?": "Try refreshing the page to see if that works.",
-    "what does someone in IT actually do?": "They help people with computer problems, manage networks, fix technical issues, and keep systems running.",
-    
-}
-
-SAMPLE_QUESTIONS = [
-    "Why is my internet so slow?",
-    "What makes a strong password?",
-    "How many IT JR students?",
-    "Tell me a joke",
+QA_PAIRS = [
+    ("Why is my internet so slow?", "Move closer to the router, disconnect unused devices, or restart the router."),
+    ("What makes a strong password?", "Use a long, unique password (16+ characters), avoid personal info or common passwords, and use a password manager."),
+    ("How many IT JR students?", "11 Students."),
+    ("Tell me a joke", "Why do programmers prefer dark mode? Because light attracts bugs!"),
+    ("Hello", "Hey there! Ready to learn some things about your IT related questions?"),
+    ("Hi", "Hey there! Ready to write some Python?"),
+    ("How are you", "I'm doing great! Is there anything you would like to ask me?"),
+    ("Why is my computer running slow or freezing?", "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device."),
+    ("Where did my deleted or missing file go?", "Check the recycle bin or check your download to see if you accually downloaded the file."),
+    ("Why isn't my email updating?", "Try refreshing the page to see if that works."),
+    ("What does someone in IT actually do?", "They help people with computer problems, manage networks, fix technical issues, and keep systems running."),
 ]
+
+SAMPLE_QUESTIONS = [q for q, _ in QA_PAIRS[:4]]
 
 
 # =====================================================================
 # 2. HELPER FUNCTIONS
 # =====================================================================
 def clean(text: str) -> str:
-    return " ".join(text.lower().strip().split())
+    cleaned = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in text.lower())
+    return " ".join(cleaned.split())
+
+
+RESPONSES = {clean(q): a for q, a in QA_PAIRS}
 
 
 def get_reply(text: str) -> str:
-    return RESPONSES.get(clean(text), "I'm still learning!")
+    cleaned = clean(text)
+    if cleaned in RESPONSES:
+        return RESPONSES[cleaned]
+
+    # Fallback: match by shared words if most of a known question's words appear
+    user_words = set(cleaned.split())
+    if not user_words:
+        return "I'm still learning!"
+
+    best_answer = None
+    best_score = 0.0
+    for key, answer in RESPONSES.items():
+        key_words = set(key.split())
+        if not key_words:
+            continue
+        overlap = len(user_words & key_words) / len(key_words)
+        if overlap >= 0.6 and overlap > best_score:
+            best_score = overlap
+            best_answer = answer
+
+    return best_answer or "I'm still learning!"
 
 
 def new_chat() -> dict:
