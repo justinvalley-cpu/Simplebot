@@ -24,6 +24,7 @@ QA_PAIRS = [
     ("Where did my deleted or missing file go?", "Check the recycle bin or check your download to see if you accually downloaded the file."),
     ("Why isn't my email updating?", "Try refreshing the page to see if that works."),
     ("What does someone in IT actually do?", "They help people with computer problems, manage networks, fix technical issues, and keep systems running."),
+    ("Is IT a good career to get into?", "Yes, especially if you enjoy technology. There are different career paths, like networking, cybersecurity, and technical support."),
 ]
 
 SAMPLE_QUESTIONS = [q for q, _ in QA_PAIRS[:4]]
