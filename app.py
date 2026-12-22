@@ -12,7 +12,7 @@ st.title("🤖 SimpleBot")
 # Format: "what the user types": "how you want it answered"
 # =====================================================================
 RESPONSES = {
-    "hello": "Hey there! Ready to write some Python?",
+    "hello": "Hey there! Ready to learn some things about your IT related questions?",
     "hi": "Hey there! Ready to write some Python?",
     "how are you": "I'm doing great! Is there anything you would like to ask me?",
     "why is my internet so slow?": "Move closer to the router, disconnect unused devices, or restart the router.",
@@ -22,6 +22,7 @@ RESPONSES = {
     "why is my computer running slow or freezing?": "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device.",
     "where did my deleted or missing file go?": "Check the recycle bin or check your download to see if you accually downloaded the file.",
     "why isn't my email updating?": "Try refreshing the page to see if that works.",
+    
 }
 
 SAMPLE_QUESTIONS = [
