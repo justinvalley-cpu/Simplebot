@@ -22,7 +22,7 @@ RESPONSES = {
     "why is my computer running slow or freezing?": "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device.",
     "where did my deleted or missing file go?": "Check the recycle bin or check your download to see if you accually downloaded the file.",
     "why isn't my email updating?": "Try refreshing the page to see if that works.",
-    "What does someone in IT actually do?": ""They help people with computer problems, manage networks, fix technical issues, and keep systems running."",
+    "What does someone in IT actually do?": '"They help people with computer problems, manage networks, fix technical issues, and keep systems running."',
     
 }
 
