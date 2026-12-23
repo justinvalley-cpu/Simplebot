@@ -18,7 +18,7 @@ QA_PAIRS = [
     ("How many IT JR students?", "11 Students."),
     ("Tell me a joke", "Why do programmers prefer dark mode? Because light attracts bugs!"),
     ("Hello", "Hey there! Ready to learn some things about your IT related questions?"),
-    ("Hi", "Hey there! Ready to write some Python?"),
+    ("Hi", "Hey there! Ready to talk IT?"),
     ("How are you", "I'm doing great! Is there anything you would like to ask me?"),
     ("Why is my computer running slow or freezing?", "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device."),
     ("Where did my deleted or missing file go?", "Check the recycle bin or check your download to see if you accually downloaded the file."),
