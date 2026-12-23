@@ -13,7 +13,7 @@ QA_PAIRS = [
     ("Hi", "Hey there! Ready to talk IT?"),
     ("How are you", "I'm doing great! Is there anything you would like to ask me?"),
     ("Why is my computer running slow or freezing?", "You should try Restarting, closing unused apps, checking storage/memory, and installing updates to your device."),
-    ("Where did my deleted or missing file go?", "Check the recycle bin or check your download to see if you accually downloaded the file."),
+    ("Where did my deleted or missing file go?", "Check the recycle bin or check your download to see if you actually downloaded the file."),
     ("Why isn't my email updating?", "Try refreshing the page to see if that works."),
     ("What does someone in IT actually do?", "They help people with computer problems, manage networks, fix technical issues, and keep systems running."),
     ("Is IT a good career to get into?", "Yes, especially if you enjoy technology. There are different career paths, like networking, cybersecurity, and technical support."),
