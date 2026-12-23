@@ -52,7 +52,7 @@ QA_PAIRS = [
     ("What does an IP address do?", "It gives a device an address on a network so it can send and receive information."),
     ("What does DNS do?", "DNS changes website names into IP addresses so your computer can find them."),
     ("What does DHCP do?", "DHCP automatically gives devices IP addresses and other network settings."),
-    ("What command checks network connectivity?, The ping command checks if your computer can reach another device on a network."),
+    ("What command checks network connectivity?", "The ping command checks if your computer can reach another device on a network."),
     ("What should you check if a monitor displays a black screen?", "Check if the monitor is on, the cables are connected, and the correct input is selected."),
     ("What are signs of failing RAM?", "Your computer might randomly crash, freeze, or show memory errors."),
     ("What should you do if a printer isn't printing?", "Check the connection, paper, ink or toner, and make sure nothing is stuck in the print queue."),
