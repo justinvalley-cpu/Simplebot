@@ -169,7 +169,6 @@ with st.sidebar:
         chat.update({"messages": [], "title": "New Chat"})
         st.rerun()
 
-    debug = st.toggle("Show normalized text", value=False)
     if chat["messages"]:
         txt = "\n".join(f"{m['role'].upper()}: {m['content']}" for m in chat["messages"])
         st.download_button("Download Chat (.txt)", data=txt, file_name=f"simplebot_{chat['id']}.txt", use_container_width=True)
@@ -189,8 +188,6 @@ with st.sidebar:
 for msg in chat["messages"]:
     with st.chat_message(msg["role"]):
         st.write(msg["content"])
-        if msg["role"] == "user" and debug:
-            st.caption(f"Normalized: `{clean(msg['content'])}`")
 
 if prompt := st.chat_input("Message SimpleBot"):
     add_msg(chat, prompt)
