@@ -51,6 +51,19 @@ QA_PAIRS = [
     ("What should you do if Wi-Fi isn't working?", "Make sure Wi-Fi is turned on, restart the router, and check if you're connected to the right network."),
     ("What does an IP address do?", "It gives a device an address on a network so it can send and receive information."),
     ("What does DNS do?", "DNS changes website names into IP addresses so your computer can find them."),
+    ("What does DHCP do?", "DHCP automatically gives devices IP addresses and other network settings."),
+    ("What command checks network connectivity?, The ping command checks if your computer can reach another device on a network."),
+    ("What should you check if a monitor displays a black screen?", "Check if the monitor is on, the cables are connected, and the correct input is selected."),
+    ("What are signs of failing RAM?", "Your computer might randomly crash, freeze, or show memory errors."),
+    ("What should you do if a printer isn't printing?", "Check the connection, paper, ink or toner, and make sure nothing is stuck in the print queue."),
+    ("What should you do if a keyboard stops working?", "Check if it's plugged in, try another USB port, or test a different keyboard."),
+    ("What is phishing?", "Phishing is when someone tries to trick you into giving away passwords or personal information."),
+    ("What is malware?", "Malware is harmful software that can damage your computer, steal information, or cause problems."),
+    ("What is a firewall?", "A firewall helps protect your computer by controlling what network traffic is allowed through."),
+    ("What is multifactor authentication", "MFA adds extra security by making you verify your identity in more than one way."),
+    ("What should you do if a computer has malware?", "Disconnect it from the network, let IT know, and follow the proper steps to remove the malware."),
+    ("My computer displays a blue screen. What should you do?", "Write down the error code, check for recent changes, and look for problems with drivers or hardware."),
+    
 ]
 
 SAMPLE_QUESTIONS = [q for q, _ in QA_PAIRS[:4]]
