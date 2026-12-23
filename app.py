@@ -53,6 +53,12 @@ QA_PAIRS = [
     ("What causes Windows to crash?", "Bad drivers, corrupted system files, hardware problems, or software conflicts can cause crashes."),
     ("How do I know if my computer has a virus?", "You might notice unusual pop-ups, unexpected programs, or strange computer behavior. Running a trusted antivirus scan can help."),
     ("What's the first thing I should check when a computer stops working?", "Start with the basics, like checking the power connection, cables, and whether the computer turns on."),
+    ("What causes a computer to overheat?", "Dust buildup, blocked air vents, or fans that aren't working properly."),
+    ("What should you do if Windows keeps crashing?", "Check for driver issues, Windows updates, overheating, or problems with the hardware."),
+    ("What is RAM used for?", "RAM temporarily stores information that your computer needs while programs are running."),
+    ("What should you do if Wi-Fi isn't working?", "Make sure Wi-Fi is turned on, restart the router, and check if you're connected to the right network."),
+    ("What does an IP address do?", "It gives a device an address on a network so it can send and receive information."),
+    ("What does DNS do?", "DNS changes website names into IP addresses so your computer can find them."),
 ]
 
 SAMPLE_QUESTIONS = [q for q, _ in QA_PAIRS[:4]]
