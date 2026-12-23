@@ -4,14 +4,6 @@ import streamlit as st
 st.set_page_config(page_title="SimpleBot", page_icon="🤖")
 st.title("🤖 SimpleBot")
 
-# Hide/blur the chat input box when a message is submitted (helps dismiss mobile keyboards)
-
-
-# =====================================================================
-# 1. QUESTIONS & ANSWERS
-# Add ("question", "answer") pairs here.
-# Every pair works in chat, and the first 4 appear under "Try asking".
-# =====================================================================
 QA_PAIRS = [
     ("Why is my internet so slow?", "Move closer to the router, disconnect unused devices, or restart the router."),
     ("What makes a strong password?", "Use a long, unique password (16+ characters), avoid personal info or common passwords, and use a password manager."),
@@ -79,8 +71,7 @@ def get_reply(text: str) -> str:
     cleaned = clean(text)
     if cleaned in RESPONSES:
         return RESPONSES[cleaned]
-
-    # Fallback: match by shared words if most of a known question's words appear
+        
     user_words = set(cleaned.split())
     if not user_words:
         return "I'm still learning!"
@@ -112,10 +103,6 @@ def add_msg(chat: dict, text: str) -> None:
     chat["messages"].append({"role": "user", "content": text})
     chat["messages"].append({"role": "assistant", "content": get_reply(text)})
 
-
-# =====================================================================
-# 3. SESSION STATE
-# =====================================================================
 if "chats" not in st.session_state:
     first = new_chat()
     st.session_state.chats = {first["id"]: first}
@@ -124,10 +111,6 @@ if "chats" not in st.session_state:
 
 chat = st.session_state.chats[st.session_state.active_id]
 
-
-# =====================================================================
-# 4. SIDEBAR (CHATS, ACTIONS & SAMPLE QUESTIONS)
-# =====================================================================
 with st.sidebar:
     # --- Chat list & search ---
     st.subheader("Chats")
@@ -164,7 +147,6 @@ with st.sidebar:
                 st.session_state.active_id = st.session_state.order[0]
             st.rerun()
 
-    # --- Chat settings & export ---
     st.divider()
     new_name = st.text_input("Rename chat", value=chat["title"], key=f"name_{chat['id']}")
     if st.button("Save Name", use_container_width=True) and new_name.strip():
@@ -179,7 +161,6 @@ with st.sidebar:
         txt = "\n".join(f"{m['role'].upper()}: {m['content']}" for m in chat["messages"])
         st.download_button("Download Chat (.txt)", data=txt, file_name=f"simplebot_{chat['id']}.txt", use_container_width=True)
 
-    # --- Sample prompts ---
     st.divider()
     st.subheader("Try asking")
     for sample in SAMPLE_QUESTIONS:
@@ -187,10 +168,6 @@ with st.sidebar:
             add_msg(chat, sample)
             st.rerun()
 
-
-# =====================================================================
-# 5. MAIN CHAT WINDOW
-# =====================================================================
 for msg in chat["messages"]:
     with st.chat_message(msg["role"]):
         st.write(msg["content"])
